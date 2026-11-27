@@ -5,8 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "College-Syllabus-CSM228/**"
       - "Phase-*/**"
-      - "CSM228-10-Day-Plan/**"
       - "scripts/update_progress.py"
   workflow_dispatch:
 

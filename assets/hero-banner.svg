@@ -75,8 +75,8 @@
       <text x="242" y="236" fill="#84bfa9" font-weight="600">86 Core + 180 Ladder</text>
 
       <rect x="434" y="196" width="176" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
-      <text x="450" y="218" fill="#687385" font-size="10.5">PACING TARGET</text>
-      <text x="450" y="236" fill="#9db7d8" font-weight="600">28 Wks · 2.5-3h/day</text>
+      <text x="450" y="218" fill="#687385" font-size="10.5">EXECUTION ORDER</text>
+      <text x="450" y="236" fill="#9db7d8" font-weight="600">CSM228 10d → Ph 1-4</text>
 
       <rect x="622" y="196" width="176" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
       <text x="638" y="218" fill="#687385" font-size="10.5">STARTED</text>

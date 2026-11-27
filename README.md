@@ -5,21 +5,21 @@
 <br/>
 
 <!-- AUTO_BADGES:START -->
-[![Language](https://img.shields.io/badge/Language-Java%2021%2B-3b5998?style=flat-square)](./Phase-1-Foundations)
-[![Topics](https://img.shields.io/badge/Topics-43%20Ordered-2e7d6b?style=flat-square)](#4-phases--43-topics-roadmap)
-[![Solved](https://img.shields.io/badge/Solved-0%20%2F%20263%20LC-2e7d6b?style=flat-square)](#strict-total-question-count)
+[![Language](https://img.shields.io/badge/Language-Java%2021%2B-3b5998?style=flat-square)](./College-Syllabus-CSM228)
+[![Order](https://img.shields.io/badge/Stage%201-CSM228%20(0%2F27%20LC)-2e7d6b?style=flat-square)](./College-Syllabus-CSM228)
+[![Solved](https://img.shields.io/badge/Total%20Solved-0%20%2F%20263%20LC-2e7d6b?style=flat-square)](#strict-total-question-count)
 [![Streak](https://img.shields.io/badge/Streak-1%20Day(s)-b45309?style=flat-square)](#daily-streak--practice-log)
 [![Best Streak](https://img.shields.io/badge/Best%20Streak-1%20Day(s)-475569?style=flat-square)](#daily-streak--practice-log)
 <!-- AUTO_BADGES:END -->
 
 <p>
+  <a href="./College-Syllabus-CSM228"><strong>College Syllabus · CSM228 (Start First)</strong></a> ·
   <a href="./The%20Roadmap/DSA_Master_Roadmap_Tracker.html"><strong>Interactive Tracker</strong></a> ·
   <a href="./The%20Roadmap/DSA_Master_Roadmap.pdf"><strong>Master PDF (28 Pages)</strong></a> ·
   <a href="./Phase-1-Foundations"><strong>Phase 1</strong></a> ·
   <a href="./Phase-2-Core-Patterns"><strong>Phase 2</strong></a> ·
   <a href="./Phase-3-Trees-Tries-Graphs"><strong>Phase 3</strong></a> ·
   <a href="./Phase-4-Dynamic-Programming"><strong>Phase 4</strong></a> ·
-  <a href="./CSM228-10-Day-Plan"><strong>CSM228 10-Day Plan</strong></a> ·
   <a href="./Error_Log.md"><strong>Error Log</strong></a>
 </p>
 
@@ -39,14 +39,14 @@
 <br/>
 
 <!-- AUTO_PHASE_TABLE:START -->
-| Phase / Track | Folder | Topics | Concepts | Core (2/topic) | Mastery Ladder | Solved (Slots) | Unique LC | Target Weeks |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Phase 1 · Foundations** | [`Phase-1-Foundations`](./Phase-1-Foundations) | 13 (`00–12`) | 104 | 26 | 55 | **0 / 81** | 0 / 77 | Weeks 1–7 |
-| **Phase 2 · Core Patterns** | [`Phase-2-Core-Patterns`](./Phase-2-Core-Patterns) | 6 (`13–18`) | 48 | 12 | 26 | **0 / 38** | 0 / 38 | Weeks 8–11 |
-| **Phase 3 · Trees, Tries, Graphs** | [`Phase-3-Trees-Tries-Graphs`](./Phase-3-Trees-Tries-Graphs) | 13 (`19–31`) | 78 | 26 | 54 | **0 / 80** | 0 / 80 | Weeks 12–19 |
-| **Phase 4 · Dynamic Programming** | [`Phase-4-Dynamic-Programming`](./Phase-4-Dynamic-Programming) | 11 (`32–42`) | 57 | 22 | 45 | **0 / 67** | 0 / 63 | Weeks 20–25 |
-| **Roadmap Total (Phases 1–4)** | *All 4 Phase Folders* | **43 (`00–42`)** | **287** | **86** (`18E / 57M / 11H`) | **180** | **0 / 266** | **0 / 257** | **Weeks 1–28** |
-| **CSM228 10-Day Plan** | [`CSM228-10-Day-Plan`](./CSM228-10-Day-Plan) | 10 Days | — | *30 Study/Prac/Prob Tasks* | — | **0 / 6** extra LC | **+0 / 6** (`0 / 263` total) | Exam Prep |
+| Order / Track | Folder | Scope | Concepts / Labs | Core + Ladder / Plan | Solved | Unique LC | Schedule |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **0. College Syllabus (Start First)** | [`College-Syllabus-CSM228`](./College-Syllabus-CSM228) | 10 Days (`CO1–CO6`) | 0/27 Labs & GFG | 27 LC (21 shared + 6 extra) | **0 / 27 LC** | 0 / 27 | Days 1–10 (First) |
+| **Phase 1 · Foundations** | [`Phase-1-Foundations`](./Phase-1-Foundations) | 13 (`00–12`) | 104 concepts | 26 Core + 55 Ladder | **0 / 81** | 0 / 77 | Weeks 1–7 |
+| **Phase 2 · Core Patterns** | [`Phase-2-Core-Patterns`](./Phase-2-Core-Patterns) | 6 (`13–18`) | 48 concepts | 12 Core + 26 Ladder | **0 / 38** | 0 / 38 | Weeks 8–11 |
+| **Phase 3 · Trees, Tries, Graphs** | [`Phase-3-Trees-Tries-Graphs`](./Phase-3-Trees-Tries-Graphs) | 13 (`19–31`) | 78 concepts | 26 Core + 54 Ladder | **0 / 80** | 0 / 80 | Weeks 12–19 |
+| **Phase 4 · Dynamic Programming** | [`Phase-4-Dynamic-Programming`](./Phase-4-Dynamic-Programming) | 11 (`32–42`) | 57 concepts | 22 Core + 45 Ladder | **0 / 67** | 0 / 63 | Weeks 20–25 |
+| **Combined Total (CSM228 + Phases 1–4)** | *All 5 Folders* | **10 Days + 43 Topics** | **287 concepts + 27 labs** | **266 Roadmap + 6 CSM228** | **0 / 266 slots** | **0 / 263** *(+0 roadmap)* | **~29 Weeks** |
 <!-- AUTO_PHASE_TABLE:END -->
 
 <details>
@@ -87,14 +87,15 @@ DSA-Leetcode/
 ├── The Roadmap/
 │   ├── DSA_Master_Roadmap_Tracker.html     # Interactive browser checklist (583 items, JSON export/import)
 │   └── DSA_Master_Roadmap.pdf              # Original 28-page Java + CSM228 roadmap reference PDF
+├── College-Syllabus-CSM228/                # [START FIRST] Days 01–10 (CO1–CO6, 27 LC, 4 GFG & Labs)
 ├── Phase-1-Foundations/                    # Topics 00–12 (13 commented .java files + Phase README)
 ├── Phase-2-Core-Patterns/                  # Topics 13–18 (06 commented .java files + Phase README)
 ├── Phase-3-Trees-Tries-Graphs/             # Topics 19–31 (13 commented .java files + Phase README)
-├── Phase-4-Dynamic-Programming/            # Topics 32–42 (11 commented .java files + Phase README)
-└── CSM228-10-Day-Plan/                     # 10-day semester study plan + 6 extra LC + practical builds
+└── Phase-4-Dynamic-Programming/            # Topics 32–42 (11 commented .java files + Phase README)
 ```
 
-### Phase Index
+### Execution Order: College Syllabus First → Main Roadmap
+- **Step 0 (Start Here First) — [College Syllabus · CSM228 (`Day_01` – `Day_10`)](./College-Syllabus-CSM228/README.md):** Complete the 10-day CSM228 Data Structures sprint first (`CO1–CO6`, **27 LeetCode**, **4 GFG**, and every Java practical). Overlapping topics (`00, 02, 05, 15, 18, 19, 20, 24, 26, 27, 30`) will then move twice as fast in Phases 1–3.
 - **[Phase 1 · Foundations (`Topic_00` – `Topic_12`)](./Phase-1-Foundations/README.md)** — Complexity Analysis, Java Basics, Collections (`ArrayDeque`, `TreeMap`, `HashMap` internals), Maths, Sorting by hand, Arrays/Hashing, 2D Matrix, Modified Merge Sort, Strings, Linked List, Greedy, Binary Search, Bit Manipulation.
 - **[Phase 2 · Core Patterns (`Topic_13` – `Topic_18`)](./Phase-2-Core-Patterns/README.md)** — Recursion, Backtracking, Stack/Queue/Deque, Sliding Window, Two Pointers, Heap/Priority Queue.
 - **[Phase 3 · Trees, Tries & Graphs (`Topic_19` – `Topic_31`)](./Phase-3-Trees-Tries-Graphs/README.md)** — Binary Tree Fundamentals, Tree Views, Diameter & Paths, LCA/Construction/Serialization, Tree DP, BST/AVL, Tries, Graph Representation, DFS/BFS, Topological Sort, DSU/Union-Find, Dijkstra/Bellman-Ford/Floyd-Warshall, Advanced Graphs (MST, Tarjan Bridges, Kosaraju SCC).
@@ -124,11 +125,11 @@ DSA-Leetcode/
 ### 2. Daily Solution Pasting & Automated Tracking
 Every topic (`00`–`42`) has a compilable `.java` file with pre-written comment blocks and a dedicated `static class LC_XXXX_...` slot per problem.
 
-1. Open today's topic file (e.g., [`Phase-1-Foundations/Topic_00_Complexity_Analysis.java`](./Phase-1-Foundations/Topic_00_Complexity_Analysis.java)).
+1. Open today's file — starting with [`College-Syllabus-CSM228/Day_01_Unit1_Complexity_And_Stacks.java`](./College-Syllabus-CSM228/Day_01_Unit1_Complexity_And_Stacks.java) (and then [`Phase-1-Foundations/Topic_00_Complexity_Analysis.java`](./Phase-1-Foundations/Topic_00_Complexity_Analysis.java) onward).
 2. Solve the question on LeetCode and **paste your Java solution inside that question's `static class LC_XXXX_... { ... }`**.
 3. Update the comment block right above it (`Status : [x] Done`, `Date : YYYY-MM-DD`, `Brute Force`, `Optimal`, `Hint/Notes`).
 4. Commit and push to `main`:
-   - **Automated via GitHub Actions:** [`.github/workflows/update-progress.yml`](./.github/workflows/update-progress.yml) automatically runs [`scripts/update_progress.py`](./scripts/update_progress.py) whenever you push changes inside `Phase-*/` or `CSM228-10-Day-Plan/`.
+   - **Automated via GitHub Actions:** [`.github/workflows/update-progress.yml`](./.github/workflows/update-progress.yml) automatically runs [`scripts/update_progress.py`](./scripts/update_progress.py) whenever you push changes inside `College-Syllabus-CSM228/` or `Phase-*/`.
    - It detects solved questions (either by `[x]` or by pasted code inside `LC_XXXX_...`), recalculates your solved counts & consecutive day streak, and updates the badges, phase table, [Daily Streak & Practice Log](#daily-streak--practice-log), and [`assets/stats-dashboard.svg`](./assets/stats-dashboard.svg).
    - You can also run `python scripts/update_progress.py` locally anytime to preview updates before pushing.
 
@@ -146,18 +147,19 @@ flowchart LR
 
 ---
 
-## 28-Week Pacing Plan (`2.5 – 3 hrs/day`)
+## Pacing Plan (College First → 28-Week Main Roadmap)
 
-| Weeks | Topics | Phase | Goal |
+| Stage / Weeks | Scope | Phase / Focus | Goal |
 | :---: | :---: | :--- | :--- |
-| **1 – 7** | `00 – 12` | Phase 1 · Foundations | Java fluent, sorting by hand, arrays/strings/linked list, binary search templates |
-| **8 – 11** | `13 – 18` | Phase 2 · Core Patterns | Recursion/backtracking tree drawing, monotonic stack, sliding windows, heaps |
-| **12 – 15** | `19 – 25` | Phase 3 · Trees, BST, Tries | Any tree problem decomposed into DFS return values |
-| **16 – 19** | `26 – 31` | Phase 3 · Graphs | Identify graph model in 2 minutes; code BFS/DFS/Dijkstra/DSU blind |
-| **20 – 25** | `32 – 42` | Phase 4 · Dynamic Programming | `State -> Transition -> Base Case`; master every DP family |
-| **26 – 28** | Mixed | Revision & Mocks | Timed mocks (2 problems / 60 min), redo Error Log, company-tagged problems |
+| **Days 1 – 10 (First)** | `Day 01 – 10` | **CSM228 College Syllabus** | Complete Units I–VI (`CO1–CO6`), 27 LC, 4 GFG & all Java practicals first |
+| **Weeks 1 – 7** | `00 – 12` | Phase 1 · Foundations | Java fluent, sorting by hand, arrays/strings/linked list, binary search templates |
+| **Weeks 8 – 11** | `13 – 18` | Phase 2 · Core Patterns | Recursion/backtracking tree drawing, monotonic stack, sliding windows, heaps |
+| **Weeks 12 – 15** | `19 – 25` | Phase 3 · Trees, BST, Tries | Any tree problem decomposed into DFS return values |
+| **Weeks 16 – 19** | `26 – 31` | Phase 3 · Graphs | Identify graph model in 2 minutes; code BFS/DFS/Dijkstra/DSU blind |
+| **Weeks 20 – 25** | `32 – 42` | Phase 4 · Dynamic Programming | `State -> Transition -> Base Case`; master every DP family |
+| **Weeks 26 – 28** | Mixed | Revision & Mocks | Timed mocks (2 problems / 60 min), redo Error Log, company-tagged problems |
 
-**Strict Rules:** Never skip a topic because a later one looks fun. Hold `1 topic every 3–4 days` early on and `1 DP family every 3 days`. Run the [`CSM228 10-Day Plan`](./CSM228-10-Day-Plan/README.md) before semester exams, and do **2 mock interviews/week in Phase 4**.
+**Strict Rules:** Finish [`College-Syllabus-CSM228`](./College-Syllabus-CSM228/README.md) first (`~4 hrs/day`), then follow Topics `00–42` strictly in order (`2.5–3 hrs/day`) without skipping a topic. Hold `1 topic every 3–4 days` early on and `1 DP family every 3 days`, and do **2 mock interviews/week in Phase 4**.
 
 ---
 
@@ -254,12 +256,12 @@ Focus on mastering patterns rather than memorizing isolated problems. Across the
 
 ## Daily Streak & Practice Log
 
-> **Automated:** Whenever you paste a solution into any `Phase-*/*.java` file (and optionally set `// Date : YYYY-MM-DD` and `// Status : [x] Done`) and push to `main`, GitHub Actions updates this table and [`assets/stats-dashboard.svg`](./assets/stats-dashboard.svg) automatically.
+> **Automated:** Whenever you paste a solution into any `College-Syllabus-CSM228/*.java` or `Phase-*/*.java` file (and optionally set `// Date : YYYY-MM-DD` and `// Status : [x] Done`) and push to `main`, GitHub Actions updates this table and [`assets/stats-dashboard.svg`](./assets/stats-dashboard.svg) automatically.
 
 <!-- AUTO_STREAK_LOG:START -->
-| Day | Date | Phase & Topic | Problems Solved | Streak | Notes |
+| Day | Date | Stage / Topic | Items Completed | Streak | Notes |
 | :---: | :---: | :--- | :--- | :---: | :--- |
-| **1** | `2026-11-27` | Setup + Topic 00 · Complexity Analysis | *Starting Day 1 (`LC 217`, `LC 1`)* | 1 day | Repo, roadmap & automation initialized |
+| **1** | `2026-11-27` | CSM228 Day 01 · Unit I (Complexity & Stacks) | *Starting Day 1 (`LC 20`, `LC 155`, `LC 946`)* | 1 day | College Syllabus starts first |
 <!-- AUTO_STREAK_LOG:END -->
 
 ---
