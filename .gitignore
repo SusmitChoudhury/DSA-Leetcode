@@ -1,0 +1,24 @@
+# Compiled Java & Build Artifacts
+*.class
+*.jar
+*.war
+*.ear
+out/
+bin/
+build/
+target/
+
+# IDE & Editor Settings
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & Temp Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log

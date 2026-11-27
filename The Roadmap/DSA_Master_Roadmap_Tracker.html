@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Interactive DSA Master Roadmap Tracker for Java & LeetCode (43 Topics, 4 Phases, 10-Day CSM228 Study Plan)">
+  <title>DSA Master Roadmap Tracker · Java</title>
+  <style>
+    :root {
+      box-sizing: border-box;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --tx: #1b2430;
+      --mut: #5d6b7c;
+      --bd: #d9e0e8;
+      --ac: #2e7d6b;
+      --ac-soft: rgba(46, 125, 107, 0.12);
+      --ac2: #1f3a5f;
+      --chip: #e8eef5;
+      --easy-bg: #e7f6ec;
+      --easy-tx: #166534;
+      --med-bg: #fef3c7;
+      --med-tx: #92400e;
+      --hard-bg: #fee2e2;
+      --hard-tx: #991b1b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0d1117;
+        --card: #161b22;
+        --tx: #e6edf3;
+        --mut: #8b949e;
+        --bd: #30363d;
+        --ac: #4cc3a6;
+        --ac-soft: rgba(76, 195, 166, 0.14);
+        --ac2: #79c0ff;
+        --chip: #21262d;
+        --easy-bg: rgba(46, 160, 67, 0.18);
+        --easy-tx: #56d364;
+        --med-bg: rgba(210, 153, 34, 0.18);
+        --med-tx: #e3b341;
+        --hard-bg: rgba(248, 81, 73, 0.18);
+        --hard-tx: #ff7b72;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --card: #161b22;
+      --tx: #e6edf3;
+      --mut: #8b949e;
+      --bd: #30363d;
+      --ac: #4cc3a6;
+      --ac-soft: rgba(76, 195, 166, 0.14);
+      --ac2: #79c0ff;
+      --chip: #21262d;
+      --easy-bg: rgba(46, 160, 67, 0.18);
+      --easy-tx: #56d364;
+      --med-bg: rgba(210, 153, 34, 0.18);
+      --med-tx: #e3b341;
+      --hard-bg: rgba(248, 81, 73, 0.18);
+      --hard-tx: #ff7b72;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--bd);
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hdr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 19px;
+      margin: 0;
+      color: var(--ac2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hdr-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .bar {
+      height: 10px;
+      background: var(--chip);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ac), var(--ac2));
+      width: 0;
+      transition: width 0.25s ease;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--mut);
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .stat-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+    }
+
+    .tools {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tools input[type="search"] {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--tx);
+      font: inherit;
+    }
+
+    .phase-filters {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button, .tab, .pill-btn, .link-btn {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    button:hover, .tab:hover, .pill-btn:hover, .link-btn:hover {
+      border-color: var(--ac);
+    }
+
+    .tab.on, .pill-btn.on {
+      background: var(--ac);
+      color: #ffffff;
+      border-color: var(--ac);
+    }
+
+    .pill-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 12px 16px 48px;
+    }
+
+    .ph-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 8px;
+      gap: 8px;
+    }
+
+    .ph {
+      font-weight: 700;
+      color: var(--ac);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ph-meta {
+      font-size: 12px;
+      color: var(--mut);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tn {
+      font-weight: 600;
+      flex: 1 1 240px;
+    }
+
+    .java-link {
+      font-size: 12px;
+      color: var(--ac2);
+      background: var(--chip);
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid var(--bd);
+      white-space: nowrap;
+    }
+
+    .java-link:hover {
+      border-color: var(--ac);
+    }
+
+    .pc {
+      font-size: 12px;
+      color: var(--mut);
+      white-space: nowrap;
+    }
+
+    .mini {
+      width: 72px;
+      height: 6px;
+      background: var(--chip);
+      border-radius: 4px;
+      overflow: hidden;
+      flex: none;
+    }
+
+    .mini > i {
+      display: block;
+      height: 100%;
+      background: var(--ac);
+      transition: width 0.2s ease;
+    }
+
+    .card.full {
+      border-color: var(--ac);
+    }
+
+    .body {
+      padding: 4px 14px 14px;
+      border-top: 1px solid var(--bd);
+    }
+
+    .body h4 {
+      margin: 12px 0 4px;
+      font-size: 12px;
+      color: var(--ac);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    label.it {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    label.it input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ac);
+      flex: none;
+    }
+
+    label.it.d span {
+      color: var(--mut);
+      text-decoration: line-through;
+    }
+
+    a {
+      color: var(--ac2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .lv {
+      display: inline-block;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .lv-E { background: var(--easy-bg); color: var(--easy-tx); }
+    .lv-M { background: var(--med-bg); color: var(--med-tx); }
+    .lv-H { background: var(--hard-bg); color: var(--hard-tx); }
+
+    .note {
+      font-size: 13px;
+      color: var(--mut);
+      margin-top: 8px;
+      background: var(--ac-soft);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .res-box {
+      font-size: 13px;
+      color: var(--mut);
+      margin-top: 4px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--mut);
+      padding: 36px 16px;
+      border: 1px dashed var(--bd);
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    .hide {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="hdr-row">
+        <h1>DSA Master Roadmap Tracker · Java</h1>
+        <div class="hdr-actions">
+          <a class="link-btn" href="./DSA_Master_Roadmap.pdf" target="_blank" rel="noopener">PDF Guide</a>
+          <a class="link-btn" href="../README.md">Repo README</a>
+          <button id="themeBtn" type="button" title="Cycle theme">Theme: Auto</button>
+          <button id="exportBtn" type="button" title="Download progress JSON backup">Export</button>
+          <button id="importBtn" type="button" title="Restore progress from JSON">Import</button>
+          <input id="importFile" type="file" accept=".json,application/json" class="hide">
+          <button id="rs" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="bar"><i id="ob"></i></div>
+      <div class="top">
+        <span id="ot"></span>
+        <span id="sv"></span>
+      </div>
+      <div class="stats-strip" id="statsStrip"></div>
+
+      <div class="tools">
+        <button class="tab on" data-v="road" type="button">Roadmap (43 Topics)</button>
+        <button class="tab" data-v="days" type="button">10-Day CSM228 Plan</button>
+        <input id="q" type="search" placeholder="Search topic, concept, or LC problem…" aria-label="Search">
+        <button id="pendingBtn" type="button" class="pill-btn" title="Hide completed topics">Pending only</button>
+        <button id="ex" type="button">Expand all</button>
+      </div>
+
+      <div class="phase-filters" id="phaseFilters">
+        <button class="pill-btn on" data-ph="all" type="button">All Phases</button>
+        <button class="pill-btn" data-ph="Phase 1 · Foundations" type="button">Phase 1 (0–12)</button>
+        <button class="pill-btn" data-ph="Phase 2 · Core Patterns" type="button">Phase 2 (13–18)</button>
+        <button class="pill-btn" data-ph="Phase 3 · Trees, Tries, Graphs" type="button">Phase 3 (19–31)</button>
+        <button class="pill-btn" data-ph="Phase 4 · Dynamic Programming" type="button">Phase 4 (32–42)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" id="app"></div>
+  </main>
+
+  <script>
+    const D = {"topics": [{"n": 0, "name": "Complexity Analysis (added - required by your syllabus Unit I)", "ph": "Phase 1 · Foundations", "c": ["Big-O, Omega, Theta", "Best / average / worst case", "Time vs space trade-off", "Analysing loops, nested loops, recursion", "Amortized cost (ArrayList add, HashMap resize)"], "q": [[217, "Contains Duplicate", "E"], [1, "Two Sum", "E"]], "l": [[283, "Move Zeroes"], [242, "Valid Anagram"], [704, "Binary Search"], [169, "Majority Element"]], "res": "Learn: MIT 6.006 Lecture 1 (OCW); Abdul Bari 'Asymptotic Notations'. Reference: bigocheatsheet.com. Visual: visualgo.net.", "note": "Do each core problem twice: brute force first, then optimised. Write both complexities next to your code."}, {"n": 1, "name": "Java / DSA Basics", "ph": "Phase 1 · Foundations", "c": ["Variables and data types (int overflow, long, char arithmetic)", "Input / Output (Scanner, BufferedReader, System.out)", "Operators (integer division, %, bitwise, ++/--)", "Conditionals", "Loops", "Methods (pass-by-value of references)", "Arrays (1D, 2D, default values, Arrays.fill, Arrays.toString)", "Strings (immutability, StringBuilder, charAt, substring)", "References (Java has references, not pointers; == vs equals)", "Classes and OOP (constructors, static, inheritance, interface, equals/hashCode)"], "q": [[1480, "Running Sum of 1d Array", "E"], [1603, "Design Parking System", "E"]], "l": [[1929, "Concatenation of Array"], [66, "Plus One"], [1572, "Matrix Diagonal Sum"], [232, "Implement Queue using Stacks"]], "res": "Learn: Kunal Kushwaha Java + DSA playlist; Oracle Java Tutorials (Learning the Java Language). Practice: LeetCode Study Plan 'Programming Skills I'. Fast I/O: GeeksforGeeks 'Fast I/O in Java'.", "note": "Source said 'Pointers' - corrected: Java has object references only. Learn why Integer == Integer fails above 127."}, {"n": 2, "name": "Java Collections for DSA", "ph": "Phase 1 · Foundations", "c": ["ArrayList, LinkedList", "HashMap, TreeMap (floorKey/ceilingKey)", "HashSet, TreeSet", "Queue, Deque, ArrayDeque (use instead of legacy Stack)", "PriorityQueue + Comparator", "Arrays.sort / Collections.sort (TimSort, dual-pivot quicksort)", "Collections.reverse / binarySearch (list must be sorted) / max / min", "Math.max / min / abs / pow", "Iterator, equals() and hashCode() contract", "HashMap internals (buckets, collisions, resize, treeification)"], "q": [[347, "Top K Frequent Elements", "M"], [729, "My Calendar I", "M"]], "l": [[242, "Valid Anagram"], [49, "Group Anagrams"], [703, "Kth Largest Element in a Stream"], [380, "Insert Delete GetRandom O(1)"]], "res": "Learn: Oracle Java 21 API (java.util); Baeldung 'Java Collections'; Kunal Kushwaha Collections videos. Practice: NeetCode 150 'Arrays & Hashing'.", "note": "Added: ArrayDeque, Comparator, equals/hashCode, HashMap internals (also needed for syllabus Unit III)."}, {"n": 3, "name": "Maths Code", "ph": "Phase 1 · Foundations", "c": ["GCD (Euclid) and LCM", "Prime check up to sqrt(n)", "Factorial and trailing zeros", "Counting divisors in O(sqrt n)", "Sieve of Eratosthenes", "Fast exponentiation and modulo (added)"], "q": [[204, "Count Primes", "M"], [1071, "Greatest Common Divisor of Strings", "E"]], "l": [[202, "Happy Number"], [172, "Factorial Trailing Zeroes"], [50, "Pow(x, n)"], [1979, "Find Greatest Common Divisor of Array"]], "res": "Learn: GeeksforGeeks Maths section; Striver A2Z 'Basic Maths'; the Maths video in your original PDF (youtube.com/watch?v=1xNbjMdbjug). Reference: cp-algorithms.com (Euclid, Sieve, Binary Exponentiation).", "note": ""}, {"n": 4, "name": "Sorting Algorithms", "ph": "Phase 1 · Foundations", "c": ["Insertion sort", "Quick sort (partition, pivot choice, worst case)", "Merge sort", "Heap sort", "Counting sort", "Bucket sort", "Radix sort", "Stability and in-place property"], "q": [[912, "Sort an Array", "M"], [75, "Sort Colors", "M"]], "l": [[56, "Merge Intervals"], [148, "Sort List"], [451, "Sort Characters By Frequency"], [164, "Maximum Gap"]], "res": "Learn: Striver A2Z 'Sorting'; Abdul Bari sorting lectures; Neso Academy. Visual: visualgo.net/en/sorting. Reference: GeeksforGeeks Sorting Algorithms.", "note": "Implement every algorithm by hand in Java and record time, space and stability in a table."}, {"n": 5, "name": "Arrays / Hashing / Array Patterns", "ph": "Phase 1 · Foundations", "c": ["Hashing and frequency counting", "Two pointers (preview)", "Prefix sum", "Kadane's algorithm", "Sorting-based tricks", "In-place modification", "Subarray thinking", "Dutch National Flag (0/1/2)"], "q": [[53, "Maximum Subarray", "M"], [560, "Subarray Sum Equals K", "M"]], "l": [[238, "Product of Array Except Self"], [128, "Longest Consecutive Sequence"], [525, "Contiguous Array"], [41, "First Missing Positive"]], "res": "Learn: Striver A2Z 'Arrays'; NeetCode 'Arrays & Hashing'; Apna College / CTO Bhaiya array series. Practice: NeetCode 150.", "note": "Clue words: pair/target -> hash or two pointers; contiguous -> prefix sum/window; max subarray -> Kadane; 0/1/2 -> Dutch flag."}, {"n": 6, "name": "2D Matrix", "ph": "Phase 1 · Foundations", "c": ["Matrix traversal and boundary control", "Spiral traversal", "Transpose", "Rotation (transpose + reverse)", "In-place transformation", "Matrix marking (use first row/col as flags)", "Sorted matrix search (see Binary Search)"], "q": [[48, "Rotate Image", "M"], [54, "Spiral Matrix", "M"]], "l": [[867, "Transpose Matrix"], [73, "Set Matrix Zeroes"], [240, "Search a 2D Matrix II"], [289, "Game of Life"]], "res": "Learn: Striver A2Z '2D Arrays'; NeetCode 'Math & Geometry'. Reference: GeeksforGeeks Matrix.", "note": ""}, {"n": 7, "name": "Modified Merge Sort", "ph": "Phase 1 · Foundations", "c": ["Divide and conquer", "Cross-half pair counting", "Inversion counting", "Reverse pairs", "Why O(n^2) is too slow", "Why merge-based counting is O(n log n)"], "q": [[493, "Reverse Pairs", "H"], [315, "Count of Smaller Numbers After Self", "H"]], "l": [[88, "Merge Sorted Array"], [21, "Merge Two Sorted Lists"], [327, "Count of Range Sum"], [2426, "Number of Pairs Satisfying Inequality"]], "res": "Learn: Striver A2Z 'Count Inversions' and 'Reverse Pairs'; Abdul Bari merge sort. Reference: GeeksforGeeks 'Counting Inversions'.", "note": "Do this only after merge sort is automatic. The counting loop sits BEFORE the merge step."}, {"n": 8, "name": "Strings", "ph": "Phase 1 · Foundations", "c": ["Frequency / hashing", "Palindrome check", "Two pointers", "Expand around centre", "Common prefix", "Anagram", "Substring vs subsequence", "String parsing", "Sliding window (preview)"], "q": [[5, "Longest Palindromic Substring", "M"], [14, "Longest Common Prefix", "E"]], "l": [[125, "Valid Palindrome"], [242, "Valid Anagram"], [647, "Palindromic Substrings"], [49, "Group Anagrams"]], "res": "Learn: Striver A2Z 'Strings'; NeetCode 'Two Pointers' and 'Sliding Window'. Reference: GeeksforGeeks String Algorithms.", "note": ""}, {"n": 9, "name": "Linked List", "ph": "Phase 1 · Foundations", "c": ["Singly and doubly linked list implementation", "Add / delete node", "Delete a given node in O(1)", "Fast/slow pointers", "Reverse list", "Middle node", "Cycle detection and cycle entry", "Intersection", "Add two numbers", "Clone with random pointer", "Reverse in K groups (after Recursion)", "Flatten list (after Recursion)"], "q": [[206, "Reverse Linked List", "E"], [141, "Linked List Cycle", "E"]], "l": [[876, "Middle of the Linked List"], [142, "Linked List Cycle II"], [2, "Add Two Numbers"], [138, "Copy List with Random Pointer"], [25, "Reverse Nodes in k-Group (after topic 13)"]], "res": "Learn: Striver A2Z 'Linked List'; Neso Academy / PepCoding linked list; NeetCode 'Linked List'. Visual: visualgo.net/en/list.", "note": "Write the node class and every operation yourself before solving problems."}, {"n": 10, "name": "Greedy", "ph": "Phase 1 · Foundations", "c": ["Local optimum / greedy choice and proof idea", "Interval scheduling, earliest finish", "Minimum removals", "Profit ordering / job sequencing", "Fractional knapsack (value/weight)", "Minimum platforms", "Reachability (Jump Game)", "Minimum jumps"], "q": [[435, "Non-overlapping Intervals", "M"], [55, "Jump Game", "M"]], "l": [[455, "Assign Cookies"], [134, "Gas Station"], [45, "Jump Game II"], [452, "Minimum Number of Arrows to Burst Balloons"]], "res": "Learn: Striver A2Z 'Greedy'; Bro Coders greedy; NeetCode 'Greedy'. Reference: GeeksforGeeks Greedy Algorithms.", "note": "Greedy needs a reason it is correct. If you cannot argue why, try DP. Heap-based greedy problems are revisited after Heap."}, {"n": 11, "name": "Binary Search", "ph": "Phase 1 · Foundations", "c": ["Classic binary search (avoid overflow: lo + (hi-lo)/2)", "Lower / upper bound", "First and last occurrence", "Find peak", "Rotated sorted array", "Single element in sorted array", "Nth root / sqrt", "Binary search on answer (feasibility, monotonic)", "2D matrix search"], "q": [[33, "Search in Rotated Sorted Array", "M"], [875, "Koko Eating Bananas", "M"]], "l": [[704, "Binary Search"], [34, "Find First and Last Position"], [162, "Find Peak Element"], [540, "Single Element in a Sorted Array"], [1011, "Capacity To Ship Packages"], [4, "Median of Two Sorted Arrays"]], "res": "Learn: Striver A2Z 'Binary Search' (all 4 parts); Aditya Verma Binary Search playlist. Practice: NeetCode 'Binary Search'.", "note": "Answer-space template: decide lo, hi, a boolean feasible(mid), then move toward first true."}, {"n": 12, "name": "Bit Manipulation (added - missing in source)", "ph": "Phase 1 · Foundations", "c": ["AND, OR, XOR, NOT, shifts", "Check / set / clear / toggle a bit", "Count set bits", "Power of two", "XOR tricks (single number)", "Subsets via bitmask"], "q": [[136, "Single Number", "E"], [191, "Number of 1 Bits", "E"]], "l": [[231, "Power of Two"], [268, "Missing Number"], [338, "Counting Bits"], [260, "Single Number III"]], "res": "Learn: Striver A2Z 'Bit Manipulation'; NeetCode 'Bit Manipulation'. Reference: cp-algorithms.com Bit manipulation.", "note": "Needed later for Max XOR / Trie problems and bitmask DP."}, {"n": 13, "name": "Recursion", "ph": "Phase 2 · Core Patterns", "c": ["Base case and recursive case", "Call stack and stack overflow", "Take / not-take", "Choose / explore / undo", "Subsets, combinations, permutations", "Subsequences", "Partitioning", "Time-complexity of recursion (recurrence trees)"], "q": [[78, "Subsets", "M"], [39, "Combination Sum", "M"]], "l": [[46, "Permutations"], [90, "Subsets II"], [40, "Combination Sum II"], [22, "Generate Parentheses"]], "res": "Learn: Aditya Verma Recursion playlist; Striver A2Z 'Recursion'. Visual: draw the recursion tree on paper for every problem.", "note": "After this topic go back and finish Linked List: Reverse in K groups and Flatten."}, {"n": 14, "name": "Backtracking", "ph": "Phase 2 · Core Patterns", "c": ["Choose, explore, undo", "Constraint checking and pruning", "Palindrome partitioning", "Word search", "N-Queens", "Sudoku", "K equal-sum subsets"], "q": [[79, "Word Search", "M"], [51, "N-Queens", "H"]], "l": [[131, "Palindrome Partitioning"], [37, "Sudoku Solver"], [473, "Matchsticks to Square"], [698, "Partition to K Equal Sum Subsets"]], "res": "Learn: Striver A2Z 'Recursion/Backtracking'; Apna College / PepCoding Backtracking; NeetCode 'Backtracking'.", "note": ""}, {"n": 15, "name": "Stack / Queue / Deque", "ph": "Phase 2 · Core Patterns", "c": ["LIFO -> Stack, FIFO -> Queue, both ends -> Deque", "Implement stack/queue with arrays and linked lists", "Stack using queues and queue using stacks (syllabus)", "Monotonic stack (next greater/smaller)", "Sliding window max with deque", "Parentheses matching", "Expression evaluation", "Largest rectangle in histogram", "LRU / LFU cache concepts"], "q": [[20, "Valid Parentheses", "E"], [739, "Daily Temperatures", "M"]], "l": [[155, "Min Stack"], [496, "Next Greater Element I"], [150, "Evaluate Reverse Polish Notation"], [84, "Largest Rectangle in Histogram"], [146, "LRU Cache"]], "res": "Learn: Striver A2Z 'Stack and Queues'; Aditya Verma Stack playlist; Shradha Khapra DSA. Practice: NeetCode 'Stack'.", "note": ""}, {"n": 16, "name": "Sliding Window", "ph": "Phase 2 · Core Patterns", "c": ["Fixed-size window", "Variable-size window", "Longest / shortest valid window", "At most K, exactly K (= atMost(K) - atMost(K-1)), at least K", "Distinct elements and frequency maps", "Counting windows", "Minimum window substring"], "q": [[3, "Longest Substring Without Repeating Characters", "M"], [424, "Longest Repeating Character Replacement", "M"]], "l": [[643, "Maximum Average Subarray I"], [567, "Permutation in String"], [76, "Minimum Window Substring"], [992, "Subarrays with K Different Integers"], [239, "Sliding Window Maximum"]], "res": "Learn: Aditya Verma Sliding Window playlist; Striver 'Sliding Window'; NeetCode 'Sliding Window'.", "note": ""}, {"n": 17, "name": "Two Pointers", "ph": "Phase 2 · Core Patterns", "c": ["Left/right pointers", "Same-direction pointers", "Sorted pair problems", "3Sum / 4Sum", "Duplicate handling", "In-place removal", "Reverse and partition", "Container-style problems", "Fast/slow pointers (separate pattern)"], "q": [[15, "3Sum", "M"], [11, "Container With Most Water", "M"]], "l": [[167, "Two Sum II - Input Array Is Sorted"], [26, "Remove Duplicates from Sorted Array"], [18, "4Sum"], [42, "Trapping Rain Water"]], "res": "Learn: Striver 'Two Pointers'; CTO Bhaiya; NeetCode 'Two Pointers'.", "note": ""}, {"n": 18, "name": "Heap / Priority Queue", "ph": "Phase 2 · Core Patterns", "c": ["Min heap and max heap (array representation, heapify, sift up/down)", "Top K, Kth largest/smallest", "Most frequent, K closest", "Streaming problems", "Median using two heaps", "K-way merge", "Scheduling", "Min heap to max heap conversion (syllabus practical)"], "q": [[215, "Kth Largest Element in an Array", "M"], [295, "Find Median from Data Stream", "H"]], "l": [[703, "Kth Largest Element in a Stream"], [973, "K Closest Points to Origin"], [23, "Merge k Sorted Lists"], [621, "Task Scheduler"]], "res": "Learn: CTO Bhaiya / Coder Army Heap; Aditya Verma Heap playlist; NeetCode 'Heap / Priority Queue'. Visual: visualgo.net/en/heap.", "note": "Build a min heap from scratch (insert, extractMin, heapify) once."}, {"n": 19, "name": "Binary Tree Fundamentals", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Node / root / leaf / height / depth", "DFS and BFS", "Preorder, inorder, postorder (recursive AND iterative)", "Level order", "Tree properties (nodes at level, max nodes)"], "q": [[104, "Maximum Depth of Binary Tree", "E"], [102, "Binary Tree Level Order Traversal", "M"]], "l": [[94, "Binary Tree Inorder Traversal"], [226, "Invert Binary Tree"], [101, "Symmetric Tree"], [110, "Balanced Binary Tree"]], "res": "Learn: Striver A2Z 'Binary Trees'; CodeHelp (Love Babbar) Trees; Coder Army Trees; NeetCode 'Trees'. Visual: visualgo.net/en/bst.", "note": ""}, {"n": 20, "name": "Tree Views", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Right view, left view", "Top view, bottom view", "Vertical order", "Average of levels", "Largest value in each row"], "q": [[199, "Binary Tree Right Side View", "M"], [987, "Vertical Order Traversal of a Binary Tree", "H"]], "l": [[637, "Average of Levels in Binary Tree"], [515, "Find Largest Value in Each Tree Row"], [103, "Binary Tree Zigzag Level Order Traversal"], [513, "Find Bottom Left Tree Value"]], "res": "Learn: Striver Binary Tree series (views); CodeHelp Trees. Practice: NeetCode Trees.", "note": ""}, {"n": 21, "name": "Tree Diameter & Path Patterns", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Diameter (return height, update answer)", "Maximum path sum", "Longest zigzag path", "Path Sum I / II / III", "Root-to-leaf tracking and backtracking", "Path construction"], "q": [[543, "Diameter of Binary Tree", "E"], [124, "Binary Tree Maximum Path Sum", "H"]], "l": [[112, "Path Sum"], [113, "Path Sum II"], [437, "Path Sum III"], [1372, "Longest ZigZag Path in a Binary Tree"]], "res": "Learn: Striver 'Binary Tree - Hard' (diameter, max path sum); NeetCode Trees.", "note": "Core idea: function returns one thing to parent but updates a global answer with another."}, {"n": 22, "name": "LCA / Tree Construction / Serialization", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Lowest Common Ancestor", "Build from preorder + inorder", "Build from inorder + postorder", "Serialize / deserialize", "Tree recursion with backtracking"], "q": [[236, "Lowest Common Ancestor of a Binary Tree", "M"], [105, "Construct Binary Tree from Preorder and Inorder Traversal", "M"]], "l": [[106, "Construct from Inorder and Postorder"], [297, "Serialize and Deserialize Binary Tree"], [235, "LCA of a Binary Search Tree"], [1123, "LCA of Deepest Leaves"]], "res": "Learn: Striver 'Binary Tree - Construction'; CodeHelp Trees; NeetCode Trees.", "note": ""}, {"n": 23, "name": "Tree DP / Two Trees / Complete Trees", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Include / exclude tree DP", "Same tree, merge trees", "Subtree of another tree", "Flip equivalent trees", "Count complete tree nodes in O(log^2 n)", "Check completeness"], "q": [[337, "House Robber III", "M"], [572, "Subtree of Another Tree", "E"]], "l": [[100, "Same Tree"], [617, "Merge Two Binary Trees"], [951, "Flip Equivalent Binary Trees"], [222, "Count Complete Tree Nodes"], [958, "Check Completeness of a Binary Tree"]], "res": "Learn: Striver Binary Trees; NeetCode Trees; CodeHelp Trees.", "note": ""}, {"n": 24, "name": "Binary Search Tree (BST)", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Insert, search, delete", "Inorder predecessor / successor", "Kth smallest", "LCA in BST", "Sorted array -> BST", "Two Sum IV", "Construct BST from preorder", "Balance a BST; AVL rotations (syllabus: balanced BSTs)", "Validate BST", "Largest BST in a binary tree (hard, later)"], "q": [[98, "Validate Binary Search Tree", "M"], [230, "Kth Smallest Element in a BST", "M"]], "l": [[700, "Search in a BST"], [450, "Delete Node in a BST"], [108, "Convert Sorted Array to BST"], [653, "Two Sum IV - Input is a BST"], [1382, "Balance a Binary Search Tree"]], "res": "Learn: Striver A2Z 'BST'; CodeHelp / Coder Army BST; Abdul Bari AVL Trees; NeetCode Trees. Visual: visualgo.net/en/bst.", "note": "Syllabus tie-in: Runway Reservation = TreeSet floor/ceiling on a BST (see 10-day plan)."}, {"n": 25, "name": "Tries", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Trie node / children array", "Insert, search, startsWith", "Word Search II (trie + backtracking)", "Maximum XOR using a binary trie"], "q": [[208, "Implement Trie (Prefix Tree)", "M"], [212, "Word Search II", "H"]], "l": [[211, "Design Add and Search Words Data Structure"], [648, "Replace Words"], [421, "Maximum XOR of Two Numbers in an Array"], [1829, "Maximum XOR for Each Query"]], "res": "Learn: Striver 'Tries'; CodeHelp Tries; NeetCode 'Tries'.", "note": "Note: LC 1829 is solved with prefix XOR, not a trie. Use LC 421 for the trie version of Max XOR."}, {"n": 26, "name": "Graph Theory & Representation", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Weighted vs unweighted, directed vs undirected", "Adjacency list, adjacency matrix, edge list", "Degree, path, cycle, connected component", "Real-life applications", "Reading a problem: what are the nodes and edges?"], "q": [[1971, "Find if Path Exists in Graph", "E"], [133, "Clone Graph", "M"]], "l": [[997, "Find the Town Judge"], [1791, "Find Center of Star Graph"], [785, "Is Graph Bipartite?"], [841, "Keys and Rooms"]], "res": "Learn: William Fiset Graph Theory playlist; Striver 'Graph Series'; Abdul Bari Graph Theory. Visual: visualgo.net/en/graphds.", "note": "Source listed Dijkstra, DSU, Kosaraju etc. here as previews; each now has its own topic below."}, {"n": 27, "name": "Graph DFS / BFS", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["DFS: explore / connected / component / reachable", "Number of Islands pattern (grid as graph)", "BFS: queue / level / distance / minimum steps", "Multi-source BFS", "Shortest path in unweighted graphs", "Cycle detection in directed and undirected graphs (syllabus practical)", "Counting paths between two vertices (syllabus practical)"], "q": [[200, "Number of Islands", "M"], [994, "Rotting Oranges", "M"]], "l": [[733, "Flood Fill"], [695, "Max Area of Island"], [542, "01 Matrix"], [127, "Word Ladder"], [797, "All Paths From Source to Target"]], "res": "Learn: Striver Graph Series (BFS/DFS); William Fiset DFS/BFS; NeetCode 'Graphs'.", "note": ""}, {"n": 28, "name": "Topological Sort", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["DAG", "Indegree and Kahn's algorithm (BFS)", "DFS topological sort", "Course Schedule (cycle detection)", "Recipe / dependency ordering", "Parallel courses"], "q": [[207, "Course Schedule", "M"], [210, "Course Schedule II", "M"]], "l": [[802, "Find Eventual Safe States"], [2115, "Find All Possible Recipes from Given Supplies"], [310, "Minimum Height Trees"], [2050, "Parallel Courses III"]], "res": "Learn: Striver Graph Series (Topo Sort); William Fiset Topological Sort; NeetCode 'Advanced Graphs'.", "note": ""}, {"n": 29, "name": "DSU / Union-Find", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Parent array, find", "Union", "Path compression", "Union by rank / size", "Connected components", "Redundant connection", "Network connectivity"], "q": [[684, "Redundant Connection", "M"], [547, "Number of Provinces", "M"]], "l": [[1319, "Number of Operations to Make Network Connected"], [721, "Accounts Merge"], [990, "Satisfiability of Equality Equations"], [1202, "Smallest String With Swaps"]], "res": "Learn: Striver DSU video; William Fiset Union Find; NeetCode 'Graphs'.", "note": ""}, {"n": 30, "name": "Dijkstra and Shortest Paths", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Distance array and min-heap", "Relaxation", "Stale heap entries", "Network delay", "Minimum effort / rising water", "Maximum probability", "K-stops variant (really Bellman-Ford style)", "Bellman-Ford and Floyd-Warshall (added)"], "q": [[743, "Network Delay Time", "M"], [1631, "Path With Minimum Effort", "M"]], "l": [[778, "Swim in Rising Water"], [1514, "Path with Maximum Probability"], [787, "Cheapest Flights Within K Stops"], [1334, "City With the Smallest Number of Neighbors at a Threshold Distance"]], "res": "Learn: Abdul Bari Dijkstra; William Fiset Dijkstra + Bellman-Ford + Floyd-Warshall; Striver Graph Series (Shortest Path). Visual: visualgo.net/en/sssp.", "note": "Dijkstra needs non-negative weights. LC 1334 is the Floyd-Warshall practice problem."}, {"n": 31, "name": "Advanced Graphs (MST, Bridges, SCC)", "ph": "Phase 3 · Trees, Tries, Graphs", "c": ["Minimum Spanning Tree: Kruskal (DSU) and Prim (heap) - added", "Bridges / Tarjan", "Articulation points", "Kosaraju SCC"], "q": [[1192, "Critical Connections in a Network", "H"], [1584, "Min Cost to Connect All Points", "M"]], "l": [[1489, "Find Critical and Pseudo-Critical Edges in MST"], [1568, "Minimum Number of Days to Disconnect Island"], [1135, "Connecting Cities With Minimum Cost (premium) or GFG Kruskal"]], "res": "Learn: William Fiset Bridges, Articulation Points, Tarjan SCC; Striver Graph Series (MST, Kosaraju, Bridges).", "note": "Kosaraju has no direct LeetCode problem; practise on GeeksforGeeks 'Strongly Connected Components (Kosaraju's Algo)'."}, {"n": 32, "name": "Dynamic Programming Framework", "ph": "Phase 4 · Dynamic Programming", "c": ["State definition", "Transition", "Base case", "Memoization (top-down)", "Tabulation (bottom-up)", "Space optimisation", "Take / skip", "State compression"], "q": [[509, "Fibonacci Number", "E"], [70, "Climbing Stairs", "E"]], "l": [[1137, "N-th Tribonacci Number"], [746, "Min Cost Climbing Stairs"], [198, "House Robber"], [322, "Coin Change"]], "res": "Learn: Striver DP Series (lectures 1-6); Aditya Verma DP playlist; PepCoding DP tabulation. Practice: NeetCode '1-D DP'.", "note": "Always write: dp[i] means ___. Then recursion -> memo -> table -> space-optimised, in that order."}, {"n": 33, "name": "1D DP", "ph": "Phase 4 · Dynamic Programming", "c": ["Climbing stairs", "Min cost climbing stairs", "House Robber I / II", "Decode Ways (kept here; duplicate removed from String DP)"], "q": [[198, "House Robber", "M"], [91, "Decode Ways", "M"]], "l": [[746, "Min Cost Climbing Stairs"], [213, "House Robber II"], [740, "Delete and Earn"], [139, "Word Break"]], "res": "Learn: Striver DP Series (1D DP); NeetCode '1-D DP'.", "note": ""}, {"n": 34, "name": "2D Grid DP", "ph": "Phase 4 · Dynamic Programming", "c": ["Unique Paths I / II", "Minimum Path Sum", "Triangle", "Dungeon Game (hard, do last)"], "q": [[62, "Unique Paths", "M"], [64, "Minimum Path Sum", "M"]], "l": [[63, "Unique Paths II"], [120, "Triangle"], [931, "Minimum Falling Path Sum"], [174, "Dungeon Game"]], "res": "Learn: Striver DP Series (2D/3D DP and Grid DP); NeetCode '2-D DP'.", "note": ""}, {"n": 35, "name": "DP on Squares", "ph": "Phase 4 · Dynamic Programming", "c": ["Maximal Square", "Count square submatrices with all ones", "Largest 1-bordered square"], "q": [[221, "Maximal Square", "M"], [1277, "Count Square Submatrices with All Ones", "M"]], "l": [[1139, "Largest 1-Bordered Square"], [85, "Maximal Rectangle"], [1504, "Count Submatrices With All Ones"], [764, "Largest Plus Sign"]], "res": "Learn: NeetCode '2-D DP'; Striver DP Series (DP on Squares / Rectangles).", "note": ""}, {"n": 36, "name": "0/1 Knapsack", "ph": "Phase 4 · Dynamic Programming", "c": ["0/1 knapsack concept (take or skip once)", "Partition equal subset sum", "Target sum", "Last stone weight II", "Ones and zeroes (2D knapsack)"], "q": [[416, "Partition Equal Subset Sum", "M"], [494, "Target Sum", "M"]], "l": [[1049, "Last Stone Weight II"], [474, "Ones and Zeroes"], [879, "Profitable Schemes"], [2787, "Ways to Express an Integer as Sum of Powers"]], "res": "Learn: Aditya Verma Knapsack (first 10 videos); Striver DP Series (Subsequences DP). Practice: NeetCode '2-D DP'.", "note": ""}, {"n": 37, "name": "Unbounded Knapsack", "ph": "Phase 4 · Dynamic Programming", "c": ["Coin Change (min coins)", "Coin Change II (combinations)", "Combination Sum IV (permutations)", "Perfect Squares", "Loop order: combinations vs permutations"], "q": [[322, "Coin Change", "M"], [518, "Coin Change II", "M"]], "l": [[377, "Combination Sum IV"], [279, "Perfect Squares"], [343, "Integer Break"], [983, "Minimum Cost For Tickets"]], "res": "Learn: Striver DP Series (Unbounded Knapsack); Aditya Verma Unbounded Knapsack; NeetCode '1-D DP'.", "note": ""}, {"n": 38, "name": "LIS (Longest Increasing Subsequence)", "ph": "Phase 4 · Dynamic Programming", "c": ["LIS O(n^2) DP", "LIS O(n log n) with binary search", "Number of LIS", "Russian Doll Envelopes", "Longest String Chain", "Largest Divisible Subset"], "q": [[300, "Longest Increasing Subsequence", "M"], [354, "Russian Doll Envelopes", "H"]], "l": [[673, "Number of Longest Increasing Subsequence"], [646, "Maximum Length of Pair Chain"], [1048, "Longest String Chain"], [368, "Largest Divisible Subset"]], "res": "Learn: Striver DP Series (LIS lectures); Aditya Verma LIS; NeetCode '1-D DP'.", "note": ""}, {"n": 39, "name": "LCS (Longest Common Subsequence family)", "ph": "Phase 4 · Dynamic Programming", "c": ["Longest Common Subsequence", "Edit Distance", "Delete Operation for Two Strings", "Minimum ASCII Delete Sum", "Distinct Subsequences", "Shortest Common Supersequence", "Longest Palindromic Subsequence"], "q": [[1143, "Longest Common Subsequence", "M"], [72, "Edit Distance", "M"]], "l": [[583, "Delete Operation for Two Strings"], [712, "Minimum ASCII Delete Sum for Two Strings"], [115, "Distinct Subsequences"], [1092, "Shortest Common Supersequence"], [516, "Longest Palindromic Subsequence"]], "res": "Learn: Aditya Verma LCS playlist; Striver DP Series (DP on Strings); NeetCode '2-D DP'.", "note": ""}, {"n": 40, "name": "String DP", "ph": "Phase 4 · Dynamic Programming", "c": ["Word Break I / II", "Extra Characters in a String", "Interleaving String", "Regex / wildcard matching (added)"], "q": [[139, "Word Break", "M"], [2707, "Extra Characters in a String", "M"]], "l": [[140, "Word Break II"], [97, "Interleaving String"], [44, "Wildcard Matching"], [10, "Regular Expression Matching"]], "res": "Learn: NeetCode '1-D/2-D DP' (Word Break); Striver DP Series (DP on Strings).", "note": ""}, {"n": 41, "name": "Stock DP", "ph": "Phase 4 · Dynamic Programming", "c": ["Stock I (one transaction)", "Stock II (unlimited)", "Stock III (two)", "Stock IV (K)", "Cooldown", "Transaction fee"], "q": [[121, "Best Time to Buy and Sell Stock", "E"], [309, "Best Time to Buy and Sell Stock with Cooldown", "M"]], "l": [[122, "Stock II"], [123, "Stock III"], [188, "Stock IV"], [714, "Stock with Transaction Fee"]], "res": "Learn: Striver DP Series (DP on Stocks); NeetCode Stock problems.", "note": ""}, {"n": 42, "name": "MCM / Interval DP", "ph": "Phase 4 · Dynamic Programming", "c": ["Burst Balloons", "Minimum Cost to Cut a Stick", "Palindrome Partitioning II", "Strange Printer", "Minimum Cost to Merge Stones"], "q": [[312, "Burst Balloons", "H"], [1547, "Minimum Cost to Cut a Stick", "H"]], "l": [[132, "Palindrome Partitioning II"], [664, "Strange Printer"], [1000, "Minimum Cost to Merge Stones"], [1130, "Minimum Cost Tree From Leaf Values"]], "res": "Learn: Aditya Verma MCM playlist; Striver DP Series (Partition DP).", "note": "Pattern: dp[i][j] = best for interval i..j, try every split k."}], "days": [{"h": "Day 1 - Unit I: Complexity and Stacks  [Topics 0, 15]", "study": "Basic data structures, Big-O / Omega / Theta, time-space trade-off, best/avg/worst case. Stack ADT, array and linked-list implementation, parenthesis matching. Industry demo: file versioning system (undo/redo with two stacks).", "prac": "Practical: parenthesis matching using stack; delete middle element of a stack; sort a stack using recursion.", "probs": "LC 20 Valid Parentheses, LC 155 Min Stack, LC 946 Validate Stack Sequences"}, {"h": "Day 2 - Unit II: Queues  [Topic 15]", "study": "Queue ADT, circular queue, deque. Stack using one queue, stack using two queues, ticket booking system with a queue, palindromic string (deque), duplicate/redundant parenthesis, reversing a stack, Kth largest element.", "prac": "Practical: reverse a queue using recursion; check if a queue can be sorted into another queue using a stack.", "probs": "LC 225 Implement Stack using Queues, LC 232 Queue using Stacks, LC 215 Kth Largest Element, GFG 'Redundant brackets'"}, {"h": "Day 3 - Unit III: Hash Tables  [Topic 2]", "study": "Hash functions (division, multiplication, string hashing), collisions: chaining, linear/quadratic probing, double hashing, load factor and rehashing, how to judge a hash function as good or bad (uniform spread, determinism). Phone-book dictionary. HashTable vs HashMap (synchronized, null keys, iteration, speed) for CO3.", "prac": "Build: your own HashMap<String,String> phone book with separate chaining and resize.", "probs": "LC 705 Design HashSet, LC 706 Design HashMap, LC 1 Two Sum"}, {"h": "Day 4 - Unit III: HashMaps  [Topic 5]", "study": "HashMap API, getOrDefault, merge, entrySet. Find symmetric pairs, find asymmetric pairs, first unique character.", "prac": "Practical: longest subarray with sum equal to zero (prefix sum + HashMap); first unique character.", "probs": "LC 387 First Unique Character in a String, LC 525 Contiguous Array (same idea), GFG 'Find all symmetric pairs in array of pairs'"}, {"h": "Day 5 - Unit IV: HashSets  [Topic 2]", "study": "HashSet vs TreeSet vs LinkedHashSet. Array of contiguous integers, pair with given sum, itinerary from all tickets, match locks and keys.", "prac": "Build: itinerary problem using HashMap of source to destination, find start by the node that is never a destination.", "probs": "LC 128 Longest Consecutive Sequence, LC 332 Reconstruct Itinerary, GFG 'Pair with given sum in array', GFG 'Match locks and keys'"}, {"h": "Day 6 - Unit IV: Binary Trees  [Topics 19, 20]", "study": "Linear vs non-linear structures, types (full, complete, perfect, balanced), array and linked representation, properties, DFS and BFS traversals, mirroring a tree, spiral (zigzag) order. Title problem: Runway Reservation (store landing times in a BST/TreeSet; allow a landing only if no time within k minutes exists, using floor/ceiling).", "prac": "Practical: spiral level order traversal.", "probs": "LC 226 Invert Binary Tree, LC 103 Binary Tree Zigzag Level Order, LC 102 Level Order, LC 729 My Calendar I (runway reservation)"}, {"h": "Day 7 - Unit IV: Binary Search Trees  [Topic 24]", "study": "BST search, insert, delete (3 cases), lowest common ancestor, balanced BSTs (AVL rotations LL, RR, LR, RL), solution of the runway-reservation problem.", "prac": "Practical: check if a binary tree is a BST (use min/max bounds, not just parent comparison).", "probs": "LC 98 Validate BST, LC 235 LCA of a BST, LC 450 Delete Node in a BST"}, {"h": "Day 8 - Unit V: Priority Queues and Heaps  [Topic 18]", "study": "PQ ADT, implementation with LinkedList and ArrayList (compare costs), binary heap, insert/delete/heapify, heap sort, merge K sorted linked lists, median of a stream.", "prac": "Practical: convert min heap to max heap (heapify from last non-leaf); implement a complete binary tree.", "probs": "LC 23 Merge k Sorted Lists, LC 295 Find Median from Data Stream, LC 703 Kth Largest in a Stream"}, {"h": "Day 9 - Unit VI: Graphs  [Topics 26, 27, 30]", "study": "Adjacency matrix, adjacency list, edge list, real-life applications, DFS, BFS, Dijkstra's algorithm with a priority queue.", "prac": "Practical: detect a cycle in a directed graph (DFS with recursion stack or Kahn's); count all paths between two vertices in a directed graph (DFS + backtracking).", "probs": "LC 207 Course Schedule, LC 797 All Paths From Source to Target, LC 743 Network Delay Time, LC 200 Number of Islands"}, {"h": "Day 10 - Revision and mock", "study": "Morning: one-page notes per unit (definitions, complexities, diagrams). Afternoon: 2-hour mock - 1 question per unit from theory plus write 3 practicals from memory. Evening: viva list.", "prac": "Self-test: HashTable vs HashMap; HashSet vs TreeSet; stack vs queue vs deque; heap vs BST; BFS vs DFS use cases; Dijkstra limits; Big-O of every structure's insert/search/delete.", "probs": "Redo any problem from Days 1-9 that took more than 25 minutes"}]};
+    const JAVA_PATHS = {"0": "../Phase-1-Foundations/Topic_00_Complexity_Analysis.java", "1": "../Phase-1-Foundations/Topic_01_Java_DSA_Basics.java", "2": "../Phase-1-Foundations/Topic_02_Java_Collections_For_DSA.java", "3": "../Phase-1-Foundations/Topic_03_Maths_Code.java", "4": "../Phase-1-Foundations/Topic_04_Sorting_Algorithms.java", "5": "../Phase-1-Foundations/Topic_05_Arrays_Hashing_Patterns.java", "6": "../Phase-1-Foundations/Topic_06_2D_Matrix.java", "7": "../Phase-1-Foundations/Topic_07_Modified_Merge_Sort.java", "8": "../Phase-1-Foundations/Topic_08_Strings.java", "9": "../Phase-1-Foundations/Topic_09_Linked_List.java", "10": "../Phase-1-Foundations/Topic_10_Greedy.java", "11": "../Phase-1-Foundations/Topic_11_Binary_Search.java", "12": "../Phase-1-Foundations/Topic_12_Bit_Manipulation.java", "13": "../Phase-2-Core-Patterns/Topic_13_Recursion.java", "14": "../Phase-2-Core-Patterns/Topic_14_Backtracking.java", "15": "../Phase-2-Core-Patterns/Topic_15_Stack_Queue_Deque.java", "16": "../Phase-2-Core-Patterns/Topic_16_Sliding_Window.java", "17": "../Phase-2-Core-Patterns/Topic_17_Two_Pointers.java", "18": "../Phase-2-Core-Patterns/Topic_18_Heap_Priority_Queue.java", "19": "../Phase-3-Trees-Tries-Graphs/Topic_19_Binary_Tree_Fundamentals.java", "20": "../Phase-3-Trees-Tries-Graphs/Topic_20_Tree_Views.java", "21": "../Phase-3-Trees-Tries-Graphs/Topic_21_Tree_Diameter_And_Path_Patterns.java", "22": "../Phase-3-Trees-Tries-Graphs/Topic_22_LCA_Tree_Construction_Serialization.java", "23": "../Phase-3-Trees-Tries-Graphs/Topic_23_Tree_DP_Two_Trees_Complete_Trees.java", "24": "../Phase-3-Trees-Tries-Graphs/Topic_24_Binary_Search_Tree.java", "25": "../Phase-3-Trees-Tries-Graphs/Topic_25_Tries.java", "26": "../Phase-3-Trees-Tries-Graphs/Topic_26_Graph_Theory_And_Representation.java", "27": "../Phase-3-Trees-Tries-Graphs/Topic_27_Graph_DFS_BFS.java", "28": "../Phase-3-Trees-Tries-Graphs/Topic_28_Topological_Sort.java", "29": "../Phase-3-Trees-Tries-Graphs/Topic_29_DSU_Union_Find.java", "30": "../Phase-3-Trees-Tries-Graphs/Topic_30_Dijkstra_And_Shortest_Paths.java", "31": "../Phase-3-Trees-Tries-Graphs/Topic_31_Advanced_Graphs_MST_Bridges_SCC.java", "32": "../Phase-4-Dynamic-Programming/Topic_32_Dynamic_Programming_Framework.java", "33": "../Phase-4-Dynamic-Programming/Topic_33_1D_DP.java", "34": "../Phase-4-Dynamic-Programming/Topic_34_2D_Grid_DP.java", "35": "../Phase-4-Dynamic-Programming/Topic_35_DP_On_Squares.java", "36": "../Phase-4-Dynamic-Programming/Topic_36_01_Knapsack.java", "37": "../Phase-4-Dynamic-Programming/Topic_37_Unbounded_Knapsack.java", "38": "../Phase-4-Dynamic-Programming/Topic_38_LIS_Longest_Increasing_Subsequence.java", "39": "../Phase-4-Dynamic-Programming/Topic_39_LCS_Longest_Common_Subsequence.java", "40": "../Phase-4-Dynamic-Programming/Topic_40_String_DP.java", "41": "../Phase-4-Dynamic-Programming/Topic_41_Stock_DP.java", "42": "../Phase-4-Dynamic-Programming/Topic_42_MCM_Interval_DP.java"};
+    const KEY = "dsa_progress_v1";
+    const THEME_KEY = "dsa_theme_v1";
+
+    let done = {};
+    let view = "road";
+    let phaseFilter = "all";
+    let onlyPending = false;
+    let expandAll = false;
+    let armedReset = false;
+
+    const $ = (sel) => document.querySelector(sel);
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function loadLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || "{}");
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(done));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function setStatus(msg) {
+      $("#sv").textContent = msg;
+    }
+
+    function persist() {
+      saveLocal();
+      setStatus("Saved locally · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    }
+
+    function keysFor(t) {
+      return [
+        ...t.c.map((_, i) => "c" + t.n + "_" + i),
+        ...t.q.map((_, i) => "q" + t.n + "_" + i),
+        ...t.l.map((_, i) => "l" + t.n + "_" + i)
+      ];
+    }
+
+    function dayKeys(i) {
+      return [0, 1, 2].map((k) => "d" + i + "_" + k);
+    }
+
+    function computeStats() {
+      let total = 0, completed = 0;
+      let cTot = 0, cDone = 0;
+      let qTot = 0, qDone = 0;
+      let lTot = 0, lDone = 0;
+      let dTot = 0, dDone = 0;
+
+      D.topics.forEach((t) => {
+        t.c.forEach((_, i) => { cTot++; if (done["c" + t.n + "_" + i]) cDone++; });
+        t.q.forEach((_, i) => { qTot++; if (done["q" + t.n + "_" + i]) qDone++; });
+        t.l.forEach((_, i) => { lTot++; if (done["l" + t.n + "_" + i]) lDone++; });
+      });
+      D.days.forEach((_, i) => {
+        dayKeys(i).forEach((k) => { dTot++; if (done[k]) dDone++; });
+      });
+
+      total = cTot + qTot + lTot + dTot;
+      completed = cDone + qDone + lDone + dDone;
+      return { total, completed, cTot, cDone, qTot, qDone, lTot, lDone, dTot, dDone };
+    }
+
+    function refresh() {
+      const s = computeStats();
+      const pct = s.total ? Math.round((s.completed / s.total) * 100) : 0;
+      $("#ob").style.width = pct + "%";
+      $("#ot").textContent = `${pct}% complete · ${s.completed} of ${s.total} checklist items`;
+
+      const strip = $("#statsStrip");
+      strip.textContent = "";
+      [
+        `Concepts: ${s.cDone}/${s.cTot}`,
+        `Core LC: ${s.qDone}/${s.qTot}`,
+        `Mastery Ladder: ${s.lDone}/${s.lTot}`,
+        `10-Day Plan: ${s.dDone}/${s.dTot}`
+      ].forEach((txt) => strip.appendChild(el("span", "stat-pill", txt)));
+
+      D.topics.forEach((t) => {
+        const card = document.getElementById("t" + t.n);
+        if (!card) return;
+        const keys = keysFor(t);
+        const count = keys.filter((x) => done[x]).length;
+        card.querySelector(".pc").textContent = `${count}/${keys.length}`;
+        card.querySelector(".mini > i").style.width = (keys.length ? (count / keys.length) * 100 : 0) + "%";
+        card.classList.toggle("full", count === keys.length);
+      });
+    }
+
+    const lcUrl = (n) => "https://leetcode.com/problemset/?search=" + n;
+    const LV = { E: "Easy", M: "Medium", H: "Hard" };
+
+    function makeItem(key, text, diffCode, href) {
+      const label = el("label", "it" + (done[key] ? " d" : ""));
+      const checkbox = el("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!done[key];
+      checkbox.onchange = () => {
+        if (checkbox.checked) done[key] = 1;
+        else delete done[key];
+        label.classList.toggle("d", checkbox.checked);
+        persist();
+        refresh();
+      };
+
+      const span = el("span");
+      if (href) {
+        const a = el("a", null, text);
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.onclick = (e) => e.stopPropagation();
+        span.appendChild(a);
+      } else {
+        span.textContent = text;
+      }
+
+      if (diffCode && LV[diffCode]) {
+        span.appendChild(el("em", "lv lv-" + diffCode, LV[diffCode]));
+      }
+
+      label.append(checkbox, span);
+      return label;
+    }
+
+    function render() {
+      const app = $("#app");
+      app.textContent = "";
+      const query = $("#q").value.trim().toLowerCase();
+      $("#phaseFilters").classList.toggle("hide", view !== "road");
+
+      let renderedCount = 0;
+
+      if (view === "road") {
+        let curPhase = "";
+        D.topics.forEach((t) => {
+          if (phaseFilter !== "all" && t.ph !== phaseFilter) return;
+
+          const keys = keysFor(t);
+          const doneCnt = keys.filter((k) => done[k]).length;
+          if (onlyPending && doneCnt === keys.length) return;
+
+          const hay = (
+            t.n + " " + t.name + " " + t.c.join(" ") + " " +
+            t.q.map((x) => "lc " + x[0] + " " + x[1]).join(" ") + " " +
+            t.l.map((x) => "lc " + x[0] + " " + x[1]).join(" ")
+          ).toLowerCase();
+          if (query && !hay.includes(query)) return;
+
+          if (t.ph !== curPhase) {
+            curPhase = t.ph;
+            const phTopics = D.topics.filter((x) => x.ph === curPhase);
+            const phKeys = phTopics.flatMap(keysFor);
+            const phDone = phKeys.filter((k) => done[k]).length;
+            const row = el("div", "ph-row");
+            row.appendChild(el("div", "ph", curPhase));
+            row.appendChild(el("div", "ph-meta", `${phTopics.length} topics · ${phDone}/${phKeys.length} items`));
+            app.appendChild(row);
+          }
+
+          const card = el("details", "card");
+          card.id = "t" + t.n;
+          if (query || expandAll) card.open = true;
+
+          const summary = el("summary");
+          summary.appendChild(el("span", "tn", `${t.n}. ${t.name}`));
+
+          if (JAVA_PATHS[t.n]) {
+            const jLink = el("a", "java-link", "Open .java");
+            jLink.href = JAVA_PATHS[t.n];
+            jLink.target = "_blank";
+            jLink.rel = "noopener";
+            jLink.onclick = (e) => e.stopPropagation();
+            summary.appendChild(jLink);
+          }
+
+          summary.appendChild(el("span", "pc"));
+          const mini = el("div", "mini");
+          mini.appendChild(el("i"));
+          summary.appendChild(mini);
+          card.appendChild(summary);
+
+          const body = el("div", "body");
+          body.appendChild(el("h4", null, `Concepts (${t.c.length})`));
+          t.c.forEach((c, i) => body.appendChild(makeItem("c" + t.n + "_" + i, c)));
+
+          body.appendChild(el("h4", null, `Core LeetCode Problems (${t.q.length})`));
+          t.q.forEach((qItem, i) =>
+            body.appendChild(makeItem("q" + t.n + "_" + i, `LC ${qItem[0]} · ${qItem[1]}`, qItem[2], lcUrl(qItem[0])))
+          );
+
+          body.appendChild(el("h4", null, `Mastery Ladder (${t.l.length})`));
+          t.l.forEach((lItem, i) =>
+            body.appendChild(makeItem("l" + t.n + "_" + i, `LC ${lItem[0]} · ${lItem[1]}`, null, lcUrl(lItem[0])))
+          );
+
+          body.appendChild(el("h4", null, "Resources"));
+          body.appendChild(el("div", "res-box", t.res));
+          if (t.note) body.appendChild(el("div", "note", "Note: " + t.note));
+
+          card.appendChild(body);
+          app.appendChild(card);
+          renderedCount++;
+        });
+      } else {
+        D.days.forEach((dItem, i) => {
+          const hay = (dItem.h + " " + dItem.study + " " + dItem.prac + " " + dItem.probs).toLowerCase();
+          if (query && !hay.includes(query)) return;
+
+          const keys = dayKeys(i);
+          const doneCnt = keys.filter((k) => done[k]).length;
+          if (onlyPending && doneCnt === keys.length) return;
+
+          const card = el("details", "card day");
+          card.open = true;
+          const summary = el("summary");
+          summary.appendChild(el("span", "tn", dItem.h));
+          summary.appendChild(el("span", "pc", `${doneCnt}/3`));
+          card.appendChild(summary);
+
+          const body = el("div", "body");
+          [["Study", dItem.study], ["Practicals / Build", dItem.prac], ["Problems", dItem.probs]].forEach((row, k) => {
+            body.appendChild(el("h4", null, row[0]));
+            body.appendChild(makeItem("d" + i + "_" + k, row[1]));
+          });
+          card.appendChild(body);
+          app.appendChild(card);
+          renderedCount++;
+        });
+      }
+
+      if (renderedCount === 0) {
+        app.appendChild(el("div", "empty", "No matching topics or problems found for your current filters."));
+      }
+
+      refresh();
+    }
+
+    // Theme management
+    const THEME_MODES = ["auto", "dark", "light"];
+    function applyTheme(mode) {
+      if (mode === "auto") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", mode);
+      $("#themeBtn").textContent = "Theme: " + mode[0].toUpperCase() + mode.slice(1);
+    }
+
+    let currentTheme = localStorage.getItem(THEME_KEY) || "auto";
+    if (!THEME_MODES.includes(currentTheme)) currentTheme = "auto";
+    applyTheme(currentTheme);
+
+    $("#themeBtn").onclick = () => {
+      currentTheme = THEME_MODES[(THEME_MODES.indexOf(currentTheme) + 1) % THEME_MODES.length];
+      localStorage.setItem(THEME_KEY, currentTheme);
+      applyTheme(currentTheme);
+    };
+
+    // View tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        view = btn.dataset.v;
+        document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === btn));
+        render();
+      };
+    });
+
+    // Phase filter buttons
+    document.querySelectorAll("#phaseFilters .pill-btn").forEach((btn) => {
+      btn.onclick = () => {
+        phaseFilter = btn.dataset.ph;
+        document.querySelectorAll("#phaseFilters .pill-btn").forEach((x) => x.classList.toggle("on", x === btn));
+        render();
+      };
+    });
+
+    $("#pendingBtn").onclick = () => {
+      onlyPending = !onlyPending;
+      $("#pendingBtn").classList.toggle("on", onlyPending);
+      render();
+    };
+
+    $("#q").oninput = render;
+
+    $("#ex").onclick = () => {
+      expandAll = !expandAll;
+      document.querySelectorAll("details.card").forEach((d) => { d.open = expandAll; });
+      $("#ex").textContent = expandAll ? "Collapse all" : "Expand all";
+    };
+
+    $("#exportBtn").onclick = () => {
+      const payload = JSON.stringify({ key: KEY, exportedAt: new Date().toISOString(), done }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dsa-roadmap-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("Progress exported");
+    };
+
+    $("#importBtn").onclick = () => $("#importFile").click();
+
+    $("#importFile").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = parsed && parsed.done ? parsed.done : parsed;
+          if (imported && typeof imported === "object") {
+            done = imported;
+            persist();
+            render();
+            setStatus("Progress imported");
+          }
+        } catch (err) {
+          setStatus("Invalid JSON file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    };
+
+    $("#rs").onclick = () => {
+      const btn = $("#rs");
+      if (!armedReset) {
+        armedReset = true;
+        btn.textContent = "Tap again to erase";
+        setTimeout(() => {
+          armedReset = false;
+          btn.textContent = "Reset";
+        }, 3000);
+        return;
+      }
+      armedReset = false;
+      btn.textContent = "Reset";
+      done = {};
+      persist();
+      render();
+    };
+
+    done = loadLocal();
+    render();
+    setStatus("Saved locally on this browser");
+  </script>
+</body>
+</html>
