@@ -1,71 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="4 Phase DSA Progression Pipeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 205" width="100%" role="img" aria-label="4 Phase DSA Progression Pipeline">
   <defs>
-    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
     <style>
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      @keyframes dashMove {
-        to { stroke-dashoffset: -28; }
+      @keyframes flowTrack {
+        to { stroke-dashoffset: -24; }
       }
-      .flow { stroke-dasharray: 8 6; animation: dashMove 1.1s linear infinite; }
+      .track { stroke-dasharray: 6 6; animation: flowTrack 1.4s linear infinite; }
     </style>
   </defs>
 
-  <rect x="4" y="4" width="1192" height="212" rx="16" fill="url(#pipeBg)" stroke="#263248" stroke-width="1.5"/>
-  <text x="32" y="36" class="mono" font-size="13" font-weight="700" fill="#94a3b8">STRICT 4-PHASE EXECUTION PIPELINE (NEVER SKIP A TOPIC)</text>
+  <rect x="2" y="2" width="1196" height="201" rx="14" fill="#14181f" stroke="#2a313d" stroke-width="1.5"/>
+  <text x="28" y="34" class="mono" font-size="12" font-weight="700" letter-spacing="0.06em" fill="#8b97a8">4-PHASE PROGRESSION PIPELINE (STRICT ORDER)</text>
 
-  <!-- Animated connector lines -->
-  <line x1="274" y1="124" x2="322" y2="124" stroke="#2dd4bf" stroke-width="3" class="flow"/>
-  <polygon points="318,117 328,124 318,131" fill="#2dd4bf"/>
+  <!-- Connectors -->
+  <line x1="274" y1="118" x2="322" y2="118" stroke="#3b8c75" stroke-width="2" class="track"/>
+  <polygon points="319,113 328,118 319,123" fill="#3b8c75"/>
 
-  <line x1="566" y1="124" x2="614" y2="124" stroke="#38bdf8" stroke-width="3" class="flow"/>
-  <polygon points="610,117 620,124 610,131" fill="#38bdf8"/>
+  <line x1="566" y1="118" x2="614" y2="118" stroke="#4b73a6" stroke-width="2" class="track"/>
+  <polygon points="611,113 620,118 611,123" fill="#4b73a6"/>
 
-  <line x1="858" y1="124" x2="906" y2="124" stroke="#a78bfa" stroke-width="3" class="flow"/>
-  <polygon points="902,117 912,124 902,131" fill="#a78bfa"/>
+  <line x1="858" y1="118" x2="906" y2="118" stroke="#c68b3e" stroke-width="2" class="track"/>
+  <polygon points="903,113 912,118 903,123" fill="#c68b3e"/>
 
-  <!-- Moving signal pulse across entire pipeline -->
-  <circle cx="0" cy="124" r="4" fill="#f8fafc" opacity="0.9">
-    <animate attributeName="cx" from="150" to="1040" dur="3.6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;1;0" dur="3.6s" repeatCount="indefinite"/>
+  <!-- Subtle traveling dot -->
+  <circle cx="150" cy="118" r="3.5" fill="#cfd6e0">
+    <animate attributeName="cx" from="150" to="1040" dur="4.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0.85;0" dur="4.2s" repeatCount="indefinite"/>
   </circle>
 
   <!-- Phase 1 -->
-  <rect x="30" y="56" width="244" height="138" rx="12" fill="#0f1b2d" stroke="#2dd4bf" stroke-width="1.5"/>
-  <rect x="46" y="70" width="84" height="22" rx="6" fill="#113836"/>
-  <text x="88" y="85" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#5eead4">PHASE 1</text>
-  <text x="46" y="114" class="sans" font-size="17" font-weight="700" fill="#f8fafc">Foundations</text>
-  <text x="46" y="136" class="mono" font-size="12" fill="#94a3b8">Topics 00 – 12 (13)</text>
-  <text x="46" y="156" class="mono" font-size="12" fill="#cbd5e1">81 Slots · 77 Unique LC</text>
-  <text x="46" y="177" class="mono" font-size="11.5" fill="#5eead4">Weeks 1 – 7</text>
+  <rect x="28" y="54" width="246" height="126" rx="10" fill="#1a2029" stroke="#3b8c75" stroke-width="1.4"/>
+  <text x="46" y="79" class="mono" font-size="11.5" font-weight="700" fill="#84bfa9">PHASE 01</text>
+  <text x="46" y="104" class="sans" font-size="16.5" font-weight="700" fill="#eef2f6">Foundations</text>
+  <text x="46" y="126" class="mono" font-size="11.5" fill="#9aa5b4">Topics 00–12 (13 topics)</text>
+  <text x="46" y="145" class="mono" font-size="11.5" fill="#cfd6e0">81 Slots · 77 Unique LC</text>
+  <text x="46" y="166" class="mono" font-size="11" fill="#84bfa9">Weeks 1 – 7</text>
 
   <!-- Phase 2 -->
-  <rect x="328" y="56" width="238" height="138" rx="12" fill="#0f1b2d" stroke="#38bdf8" stroke-width="1.5"/>
-  <rect x="344" y="70" width="84" height="22" rx="6" fill="#132d46"/>
-  <text x="386" y="85" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#7dd3fc">PHASE 2</text>
-  <text x="344" y="114" class="sans" font-size="17" font-weight="700" fill="#f8fafc">Core Patterns</text>
-  <text x="344" y="136" class="mono" font-size="12" fill="#94a3b8">Topics 13 – 18 (6)</text>
-  <text x="344" y="156" class="mono" font-size="12" fill="#cbd5e1">38 Slots · 38 Unique LC</text>
-  <text x="344" y="177" class="mono" font-size="11.5" fill="#7dd3fc">Weeks 8 – 11</text>
+  <rect x="328" y="54" width="238" height="126" rx="10" fill="#1a2029" stroke="#4b73a6" stroke-width="1.4"/>
+  <text x="346" y="79" class="mono" font-size="11.5" font-weight="700" fill="#9db7d8">PHASE 02</text>
+  <text x="346" y="104" class="sans" font-size="16.5" font-weight="700" fill="#eef2f6">Core Patterns</text>
+  <text x="346" y="126" class="mono" font-size="11.5" fill="#9aa5b4">Topics 13–18 (6 topics)</text>
+  <text x="346" y="145" class="mono" font-size="11.5" fill="#cfd6e0">38 Slots · 38 Unique LC</text>
+  <text x="346" y="166" class="mono" font-size="11" fill="#9db7d8">Weeks 8 – 11</text>
 
   <!-- Phase 3 -->
-  <rect x="620" y="56" width="238" height="138" rx="12" fill="#0f1b2d" stroke="#a78bfa" stroke-width="1.5"/>
-  <rect x="636" y="70" width="84" height="22" rx="6" fill="#231c42"/>
-  <text x="678" y="85" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#c4b5fd">PHASE 3</text>
-  <text x="636" y="114" class="sans" font-size="17" font-weight="700" fill="#f8fafc">Trees, Tries, Graphs</text>
-  <text x="636" y="136" class="mono" font-size="12" fill="#94a3b8">Topics 19 – 31 (13)</text>
-  <text x="636" y="156" class="mono" font-size="12" fill="#cbd5e1">80 Slots · 80 Unique LC</text>
-  <text x="636" y="177" class="mono" font-size="11.5" fill="#c4b5fd">Weeks 12 – 19</text>
+  <rect x="620" y="54" width="238" height="126" rx="10" fill="#1a2029" stroke="#c68b3e" stroke-width="1.4"/>
+  <text x="638" y="79" class="mono" font-size="11.5" font-weight="700" fill="#d3a35b">PHASE 03</text>
+  <text x="638" y="104" class="sans" font-size="16.5" font-weight="700" fill="#eef2f6">Trees, Tries, Graphs</text>
+  <text x="638" y="126" class="mono" font-size="11.5" fill="#9aa5b4">Topics 19–31 (13 topics)</text>
+  <text x="638" y="145" class="mono" font-size="11.5" fill="#cfd6e0">80 Slots · 80 Unique LC</text>
+  <text x="638" y="166" class="mono" font-size="11" fill="#d3a35b">Weeks 12 – 19</text>
 
   <!-- Phase 4 -->
-  <rect x="912" y="56" width="258" height="138" rx="12" fill="#0f1b2d" stroke="#f472b6" stroke-width="1.5"/>
-  <rect x="928" y="70" width="84" height="22" rx="6" fill="#3a1930"/>
-  <text x="970" y="85" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#f9a8d4">PHASE 4</text>
-  <text x="928" y="114" class="sans" font-size="17" font-weight="700" fill="#f8fafc">Dynamic Programming</text>
-  <text x="928" y="136" class="mono" font-size="12" fill="#94a3b8">Topics 32 – 42 (11)</text>
-  <text x="928" y="156" class="mono" font-size="12" fill="#cbd5e1">67 Slots · 63 Unique LC</text>
-  <text x="928" y="177" class="mono" font-size="11.5" fill="#f9a8d4">Weeks 20 – 25 (+Rev 26-28)</text>
+  <rect x="912" y="54" width="260" height="126" rx="10" fill="#1a2029" stroke="#c25d56" stroke-width="1.4"/>
+  <text x="930" y="79" class="mono" font-size="11.5" font-weight="700" fill="#d17c76">PHASE 04</text>
+  <text x="930" y="104" class="sans" font-size="16.5" font-weight="700" fill="#eef2f6">Dynamic Programming</text>
+  <text x="930" y="126" class="mono" font-size="11.5" fill="#9aa5b4">Topics 32–42 (11 topics)</text>
+  <text x="930" y="145" class="mono" font-size="11.5" fill="#cfd6e0">67 Slots · 63 Unique LC</text>
+  <text x="930" y="166" class="mono" font-size="11" fill="#d17c76">Weeks 20 – 25 (+Rev 26-28)</text>
 </svg>

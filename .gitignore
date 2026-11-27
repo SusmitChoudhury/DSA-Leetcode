@@ -16,6 +16,10 @@ target/
 .classpath
 .project
 
+# Python Cache
+__pycache__/
+*.py[cod]
+
 # OS & Temp Files
 .DS_Store
 Thumbs.db

@@ -1,139 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="DSA Master Roadmap Java Edition Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="100%" role="img" aria-label="DSA Master Roadmap Java Edition">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0f1d"/>
-      <stop offset="50%" stop-color="#0f1b2e"/>
-      <stop offset="100%" stop-color="#091521"/>
-    </linearGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5eead4">
-        <animate attributeName="stop-color" values="#5eead4;#60a5fa;#a78bfa;#5eead4" dur="8s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" stop-color="#60a5fa">
-        <animate attributeName="stop-color" values="#60a5fa;#a78bfa;#5eead4;#60a5fa" dur="8s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" stop-color="#34d399">
-        <animate attributeName="stop-color" values="#34d399;#5eead4;#60a5fa;#34d399" dur="8s" repeatCount="indefinite"/>
-      </stop>
-    </linearGradient>
-    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.7"/>
-      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0.7"/>
-    </linearGradient>
-    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18"/>
-      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.16"/>
-    </linearGradient>
-    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0.18"/>
-    </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.55"/>
+    <pattern id="subtleGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e2530" stroke-width="1"/>
     </pattern>
-    <clipPath id="cardClip">
-      <rect x="4" y="4" width="1192" height="312" rx="18"/>
+    <clipPath id="heroClip">
+      <rect x="2" y="2" width="1196" height="286" rx="14"/>
     </clipPath>
     <style>
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
       .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-      @keyframes floatA {
-        0%, 100% { transform: translateY(0px); opacity: 0.45; }
-        50% { transform: translateY(-10px); opacity: 0.85; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes drawLine {
+        from { stroke-dashoffset: 620; }
+        to { stroke-dashoffset: 0; }
       }
-      @keyframes floatB {
-        0%, 100% { transform: translateY(0px); opacity: 0.35; }
-        50% { transform: translateY(10px); opacity: 0.75; }
+      @keyframes gentleFade {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.85; }
       }
-      @keyframes pulseDot {
-        0%, 100% { opacity: 1; r: 5; }
-        50% { opacity: 0.35; r: 7; }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      .f1 { animation: floatA 5.5s ease-in-out infinite; }
-      .f2 { animation: floatB 6.8s ease-in-out infinite; }
-      .f3 { animation: floatA 7.4s ease-in-out infinite; }
-      .pulse { animation: pulseDot 2s ease-in-out infinite; }
-      .cursor { animation: blink 1s step-end infinite; }
+      .trace1 { stroke-dasharray: 620; animation: drawLine 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .trace2 { stroke-dasharray: 620; animation: drawLine 3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .node-pulse { animation: gentleFade 3.2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect x="4" y="4" width="1192" height="312" rx="18" fill="url(#bgGrad)"/>
-    <rect x="4" y="4" width="1192" height="312" fill="url(#grid)"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="2" y="2" width="1196" height="286" rx="14" fill="#13171e"/>
+    <rect x="2" y="2" width="1196" height="286" fill="url(#subtleGrid)"/>
 
-    <!-- Glowing ambient blobs -->
-    <circle cx="190" cy="80" r="140" fill="#14b8a6" opacity="0.09"/>
-    <circle cx="1010" cy="230" r="170" fill="#3b82f6" opacity="0.10"/>
-
-    <!-- Animated waves at bottom -->
-    <path fill="url(#waveGrad1)" d="M0,255 Q200,210 400,250 T800,245 T1200,255 L1200,320 L0,320 Z">
-      <animate attributeName="d" dur="9s" repeatCount="indefinite"
-        values="M0,255 Q200,210 400,250 T800,245 T1200,255 L1200,320 L0,320 Z;
-                M0,245 Q220,275 440,235 T840,260 T1200,240 L1200,320 L0,320 Z;
-                M0,255 Q200,210 400,250 T800,245 T1200,255 L1200,320 L0,320 Z"/>
-    </path>
-    <path fill="url(#waveGrad2)" d="M0,272 Q250,245 520,275 T960,260 T1200,274 L1200,320 L0,320 Z">
-      <animate attributeName="d" dur="7s" repeatCount="indefinite"
-        values="M0,272 Q250,245 520,275 T960,260 T1200,274 L1200,320 L0,320 Z;
-                M0,268 Q270,295 540,262 T980,282 T1200,266 L1200,320 L0,320 Z;
-                M0,272 Q250,245 520,275 T960,260 T1200,274 L1200,320 L0,320 Z"/>
-    </path>
-
-    <!-- Floating code snippets -->
-    <g class="mono f1" font-size="14" fill="#5eead4">
-      <text x="920" y="72">O(n log n) // Divide &amp; Conquer</text>
-      <text x="860" y="135">dp[i][j] = max(take, skip);</text>
-    </g>
-    <g class="mono f2" font-size="14" fill="#7dd3fc">
-      <text x="965" y="102">ArrayDeque&lt;Node&gt; bfs</text>
-      <text x="890" y="168">find(u) == find(v) // DSU</text>
-    </g>
-    <g class="mono f3" font-size="13" fill="#a78bfa">
-      <text x="980" y="198">while (lo &lt;= hi)</text>
+    <!-- Algorithmic Big-O curves drawn cleanly on right side -->
+    <g fill="none" stroke-width="1.8" opacity="0.72">
+      <!-- O(n log n) -->
+      <path d="M 760 245 Q 890 220 970 150 T 1140 52" stroke="#4b73a6" class="trace2"/>
+      <!-- O(n) -->
+      <path d="M 760 245 L 1140 125" stroke="#84bfa9" class="trace1"/>
+      <!-- O(log n) -->
+      <path d="M 760 245 Q 840 202 1140 192" stroke="#c68b3e" class="trace1"/>
     </g>
 
-    <!-- Status Pill -->
-    <rect x="52" y="38" width="356" height="32" rx="16" fill="#0f292e" stroke="#2dd4bf" stroke-opacity="0.45"/>
-    <circle cx="72" cy="54" r="5" fill="#34d399" class="pulse"/>
-    <text x="88" y="59" class="mono" font-size="12.5" font-weight="600" fill="#99f6e4">DAY 1 STARTS TODAY · 2026-11-27 · JAVA</text>
+    <!-- Minimalist graph nodes on right -->
+    <g stroke="#2d3646" stroke-width="1.4" fill="#1b222d">
+      <line x1="870" y1="88" x2="960" y2="66"/>
+      <line x1="960" y1="66" x2="1055" y2="96"/>
+      <line x1="870" y1="88" x2="940" y2="146"/>
+      <line x1="940" y1="146" x2="1055" y2="96"/>
+      <circle cx="870" cy="88" r="5" fill="#3b8c75" class="node-pulse"/>
+      <circle cx="960" cy="66" r="5" fill="#4b73a6"/>
+      <circle cx="1055" cy="96" r="5" fill="#84bfa9" class="node-pulse"/>
+      <circle cx="940" cy="146" r="5" fill="#c68b3e"/>
+    </g>
 
-    <!-- Main Heading -->
-    <text x="52" y="128" class="sans" font-size="48" font-weight="800" letter-spacing="0.5" fill="url(#titleGrad)">DSA MASTER ROADMAP</text>
-    <text x="54" y="164" class="sans" font-size="19" font-weight="500" fill="#cbd5e1">LeetCode Daily Practice · Basics to Bar-Raiser · Placement + CSM228 Ready</text>
+    <g class="mono" font-size="11" fill="#687385">
+      <text x="1144" y="54">O(n log n)</text>
+      <text x="1144" y="128">O(n)</text>
+      <text x="1144" y="195">O(log n)</text>
+    </g>
 
-    <!-- Terminal Command Line -->
-    <rect x="52" y="190" width="760" height="44" rx="10" fill="#09111e" stroke="#334155"/>
-    <text x="72" y="217" class="mono" font-size="14.5" fill="#94a3b8">
-      <tspan fill="#34d399" font-weight="700">$</tspan>
-      <tspan fill="#e2e8f0"> javac roadmap --strict-order --phases 4 --topics 43 --unique-lc 263</tspan>
-    </text>
-    <rect x="742" y="203" width="9" height="19" rx="2" fill="#5eead4" class="cursor"/>
+    <!-- Eyebrow pill -->
+    <rect x="48" y="36" width="276" height="28" rx="6" fill="#1a222d" stroke="#2d3748"/>
+    <circle cx="65" cy="50" r="4" fill="#3b8c75"/>
+    <text x="79" y="54" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.05em" fill="#b7c1ce">JAVA DSA · LEETCODE + CSM228</text>
 
-    <!-- Bottom Stat Pills -->
-    <g class="mono" font-size="12.5" font-weight="600">
-      <rect x="52" y="256" width="138" height="30" rx="8" fill="#132238" stroke="#38bdf8" stroke-opacity="0.4"/>
-      <text x="121" y="276" text-anchor="middle" fill="#7dd3fc">43 Topics</text>
+    <!-- Title & Subtitle -->
+    <text x="48" y="114" class="sans" font-size="44" font-weight="700" letter-spacing="-0.02em" fill="#f0f4f8">DSA Master Roadmap</text>
+    <text x="50" y="150" class="sans" font-size="17.5" fill="#9aa5b4">Basics to Bar-Raiser · 4 Phases · 43 Ordered Topics · 263 Unique LeetCode Problems</text>
 
-      <rect x="202" y="256" width="152" height="30" rx="8" fill="#122924" stroke="#34d399" stroke-opacity="0.4"/>
-      <text x="278" y="276" text-anchor="middle" fill="#6ee7b7">86 Core LC</text>
+    <!-- Clean Metadata Strip -->
+    <g class="mono" font-size="12">
+      <rect x="48" y="196" width="166" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
+      <text x="64" y="218" fill="#687385" font-size="10.5">LANGUAGE</text>
+      <text x="64" y="236" fill="#e6eaf0" font-weight="600">Java 21+</text>
 
-      <rect x="366" y="256" width="176" height="30" rx="8" fill="#1e1b38" stroke="#a78bfa" stroke-opacity="0.4"/>
-      <text x="454" y="276" text-anchor="middle" fill="#c4b5fd">180 Ladder LC</text>
+      <rect x="226" y="196" width="196" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
+      <text x="242" y="218" fill="#687385" font-size="10.5">CORE / LADDER</text>
+      <text x="242" y="236" fill="#84bfa9" font-weight="600">86 Core + 180 Ladder</text>
 
-      <rect x="554" y="256" width="194" height="30" rx="8" fill="#2b1e16" stroke="#fbbf24" stroke-opacity="0.4"/>
-      <text x="651" y="276" text-anchor="middle" fill="#fde68a">287 Concepts</text>
+      <rect x="434" y="196" width="176" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
+      <text x="450" y="218" fill="#687385" font-size="10.5">PACING TARGET</text>
+      <text x="450" y="236" fill="#9db7d8" font-weight="600">28 Wks · 2.5-3h/day</text>
 
-      <rect x="760" y="256" width="214" height="30" rx="8" fill="#182234" stroke="#60a5fa" stroke-opacity="0.4"/>
-      <text x="867" y="276" text-anchor="middle" fill="#bfdbfe">28 Weeks · 2.5-3h/day</text>
+      <rect x="622" y="196" width="176" height="52" rx="8" fill="#191f28" stroke="#2a313d"/>
+      <text x="638" y="218" fill="#687385" font-size="10.5">STARTED</text>
+      <text x="638" y="236" fill="#d3a35b" font-weight="600">2026-11-27 (Day 1)</text>
     </g>
   </g>
 
-  <!-- Crisp Animated Outer Border -->
-  <rect x="4" y="4" width="1192" height="312" rx="18" fill="none" stroke="url(#borderGlow)" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="286" rx="14" fill="none" stroke="#2b3340" stroke-width="1.5"/>
 </svg>
