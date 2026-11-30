@@ -1,4 +1,4 @@
-import java.util.*;
+import java.util.Stack;
 
 /**
  * ============================================================================
@@ -75,8 +75,32 @@ public class Day_01_Unit1_Complexity_And_Stacks {
     // ========================================================================
     static class LC_0020_Valid_Parentheses {
         // Paste your LeetCode solution below (method or `class Solution { ... }`):
-
+    public boolean isValid(String s) {
+        Stack<Character> stack = new Stack<>();
+        
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            
+            if (ch == '(' || ch == '[' || ch == '{') {
+                stack.push(ch);
+            } else if (stack.isEmpty()) {
+                return false;
+            } else {
+                char top = stack.pop();
+                if ((ch == ')' && top != '(') || 
+                    (ch == ']' && top != '[') || 
+                    (ch == '}' && top != '{')) {
+                    return false;
+                }
+            }
+        }
+        
+        return stack.isEmpty();
     }
+}
+        
+
+    
 
     // ========================================================================
     // [CSM228 LC] LC 155 — Min Stack (Medium)
