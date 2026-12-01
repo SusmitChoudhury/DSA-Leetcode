@@ -1,10 +1,3 @@
-// git add .
-// git commit -m "Solved LC NO "
-// git push origin main
-
-
-
-
 import java.util.Stack;
 
 /**
@@ -119,37 +112,38 @@ public class Day_01_Unit1_Complexity_And_Stacks {
     // Optimal    : Time O(...) | Space O(...)
     // Notes      : ...
     // ========================================================================
-    class MinStack {
-    private Stack<Integer> stack;
-    private Stack<Integer> minStack;
+    static class LC_0155_Min_Stack {
 
-    public MinStack() {
-        stack = new Stack<>();
-        minStack = new Stack<>();
-    }
+        private Stack<Integer> stack;
+        private Stack<Integer> minStack;
     
-    public void push(int value) {
-        stack.push(value);
-        if (minStack.isEmpty()) {
-            minStack.push(value);
-        } else {
-            minStack.push(Math.min(value, minStack.peek()));
+        public MinStack() {
+            stack = new Stack<>();
+            minStack = new Stack<>();
+        }
+        
+        public void push(int value) {
+            stack.push(value);
+            if (minStack.isEmpty()) {
+                minStack.push(value);
+            } else {
+                minStack.push(Math.min(value, minStack.peek()));
+            }
+        }
+        
+        public void pop() {
+            stack.pop();
+            minStack.pop();
+        }
+        
+        public int top() {
+            return stack.peek();
+        }
+        
+        public int getMin() {
+            return minStack.peek();
         }
     }
-    
-    public void pop() {
-        stack.pop();
-        minStack.pop();
-    }
-    
-    public int top() {
-        return stack.peek();
-    }
-    
-    public int getMin() {
-        return minStack.peek();
-    }
-}
 
     // ========================================================================
     // [CSM228 LC] LC 946 — Validate Stack Sequences (Medium)
