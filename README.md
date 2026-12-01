@@ -6,7 +6,7 @@
 
 <!-- AUTO_BADGES:START -->
 [![Language](https://img.shields.io/badge/Language-Java%2021%2B-3b5998?style=flat-square)](./College-Syllabus-CSM228)
-[![Order](https://img.shields.io/badge/Stage%201-CSM228%20(1%2F27%20LC)-2e7d6b?style=flat-square)](./College-Syllabus-CSM228)
+[![Order](https://img.shields.io/badge/Stage%201-CSM228%20(1%2F26%20LC)-2e7d6b?style=flat-square)](./College-Syllabus-CSM228)
 [![Solved](https://img.shields.io/badge/Total%20Solved-1%20%2F%20263%20LC-2e7d6b?style=flat-square)](#strict-total-question-count)
 [![Streak](https://img.shields.io/badge/Streak-1%20Day(s)-b45309?style=flat-square)](#daily-streak--practice-log)
 [![Best Streak](https://img.shields.io/badge/Best%20Streak-1%20Day(s)-475569?style=flat-square)](#daily-streak--practice-log)
@@ -41,7 +41,7 @@
 <!-- AUTO_PHASE_TABLE:START -->
 | Order / Track | Folder | Scope | Concepts / Labs | Core + Ladder / Plan | Solved | Unique LC | Schedule |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0. College Syllabus (Start First)** | [`College-Syllabus-CSM228`](./College-Syllabus-CSM228) | 10 Days (`CO1–CO6`) | 0/27 Labs & GFG | 27 LC (21 shared + 6 extra) | **1 / 27 LC** | 1 / 27 | Days 1–10 (First) |
+| **0. College Syllabus (Start First)** | [`College-Syllabus-CSM228`](./College-Syllabus-CSM228) | 10 Days (`CO1–CO6`) | 0/27 Labs & GFG | 26 LC (21 shared + 6 extra) | **1 / 26 LC** | 1 / 26 | Days 1–10 (First) |
 | **Phase 1 · Foundations** | [`Phase-1-Foundations`](./Phase-1-Foundations) | 13 (`00–12`) | 104 concepts | 26 Core + 55 Ladder | **0 / 81** | 0 / 77 | Weeks 1–7 |
 | **Phase 2 · Core Patterns** | [`Phase-2-Core-Patterns`](./Phase-2-Core-Patterns) | 6 (`13–18`) | 48 concepts | 12 Core + 26 Ladder | **0 / 38** | 0 / 38 | Weeks 8–11 |
 | **Phase 3 · Trees, Tries, Graphs** | [`Phase-3-Trees-Tries-Graphs`](./Phase-3-Trees-Tries-Graphs) | 13 (`19–31`) | 78 concepts | 26 Core + 54 Ladder | **0 / 80** | 0 / 80 | Weeks 12–19 |
