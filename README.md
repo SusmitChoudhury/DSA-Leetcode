@@ -6,10 +6,10 @@
 
 <!-- AUTO_BADGES:START -->
 [![Language](https://img.shields.io/badge/Language-Java%2021%2B-3b5998?style=flat-square)](./College-Syllabus-CSM228)
-[![Order](https://img.shields.io/badge/Stage%201-CSM228%20(2%2F27%20LC)-2e7d6b?style=flat-square)](./College-Syllabus-CSM228)
-[![Solved](https://img.shields.io/badge/Total%20Solved-2%20%2F%20263%20LC-2e7d6b?style=flat-square)](#strict-total-question-count)
-[![Streak](https://img.shields.io/badge/Streak-2%20Day(s)-b45309?style=flat-square)](#daily-streak--practice-log)
-[![Best Streak](https://img.shields.io/badge/Best%20Streak-2%20Day(s)-475569?style=flat-square)](#daily-streak--practice-log)
+[![Order](https://img.shields.io/badge/Stage%201-CSM228%20(3%2F27%20LC)-2e7d6b?style=flat-square)](./College-Syllabus-CSM228)
+[![Solved](https://img.shields.io/badge/Total%20Solved-3%20%2F%20263%20LC-2e7d6b?style=flat-square)](#strict-total-question-count)
+[![Streak](https://img.shields.io/badge/Streak-3%20Day(s)-b45309?style=flat-square)](#daily-streak--practice-log)
+[![Best Streak](https://img.shields.io/badge/Best%20Streak-3%20Day(s)-475569?style=flat-square)](#daily-streak--practice-log)
 <!-- AUTO_BADGES:END -->
 
 <p>
@@ -41,12 +41,12 @@
 <!-- AUTO_PHASE_TABLE:START -->
 | Order / Track | Folder | Scope | Concepts / Labs | Core + Ladder / Plan | Solved | Unique LC | Schedule |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0. College Syllabus (Start First)** | [`College-Syllabus-CSM228`](./College-Syllabus-CSM228) | 10 Days (`CO1–CO6`) | 0/27 Labs & GFG | 27 LC (21 shared + 6 extra) | **2 / 27 LC** | 2 / 27 | Days 1–10 (First) |
+| **0. College Syllabus (Start First)** | [`College-Syllabus-CSM228`](./College-Syllabus-CSM228) | 10 Days (`CO1–CO6`) | 0/27 Labs & GFG | 27 LC (21 shared + 6 extra) | **3 / 27 LC** | 3 / 27 | Days 1–10 (First) |
 | **Phase 1 · Foundations** | [`Phase-1-Foundations`](./Phase-1-Foundations) | 13 (`00–12`) | 104 concepts | 26 Core + 55 Ladder | **0 / 81** | 0 / 77 | Weeks 1–7 |
 | **Phase 2 · Core Patterns** | [`Phase-2-Core-Patterns`](./Phase-2-Core-Patterns) | 6 (`13–18`) | 48 concepts | 12 Core + 26 Ladder | **0 / 38** | 0 / 38 | Weeks 8–11 |
 | **Phase 3 · Trees, Tries, Graphs** | [`Phase-3-Trees-Tries-Graphs`](./Phase-3-Trees-Tries-Graphs) | 13 (`19–31`) | 78 concepts | 26 Core + 54 Ladder | **0 / 80** | 0 / 80 | Weeks 12–19 |
 | **Phase 4 · Dynamic Programming** | [`Phase-4-Dynamic-Programming`](./Phase-4-Dynamic-Programming) | 11 (`32–42`) | 57 concepts | 22 Core + 45 Ladder | **0 / 67** | 0 / 63 | Weeks 20–25 |
-| **Combined Total (CSM228 + Phases 1–4)** | *All 5 Folders* | **10 Days + 43 Topics** | **287 concepts + 27 labs** | **266 Roadmap + 6 CSM228** | **0 / 266 slots** | **2 / 263** *(+2 roadmap)* | **~29 Weeks** |
+| **Combined Total (CSM228 + Phases 1–4)** | *All 5 Folders* | **10 Days + 43 Topics** | **287 concepts + 27 labs** | **266 Roadmap + 6 CSM228** | **0 / 266 slots** | **3 / 263** *(+2 roadmap)* | **~29 Weeks** |
 <!-- AUTO_PHASE_TABLE:END -->
 
 <details>
@@ -264,6 +264,7 @@ Focus on mastering patterns rather than memorizing isolated problems. Across the
 | **1** | `2026-11-27` | CSM228 Day 01 · Unit I (Complexity & Stacks) | *Starting Day 1 (`LC 20`, `LC 155`, `LC 946`)* | 1 day | College Syllabus starts first |
 | **2** | `2026-11-30` | CSM228 Day 01 | `LC 20` | 1 day(s) | 1 item(s) committed |
 | **3** | `2026-12-01` | CSM228 Day 01 | `LC 155` | 2 day(s) | 1 item(s) committed |
+| **4** | `2026-12-02` | CSM228 Day 01 | `LC 946` | 3 day(s) | 1 item(s) committed |
 <!-- AUTO_STREAK_LOG:END -->
 
 ---
