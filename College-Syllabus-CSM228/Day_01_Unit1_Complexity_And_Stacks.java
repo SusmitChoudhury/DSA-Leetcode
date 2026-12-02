@@ -158,6 +158,23 @@ public class Day_01_Unit1_Complexity_And_Stacks {
     static class LC_0946_Validate_Stack_Sequences {
         // Paste your LeetCode solution below (method or `class Solution { ... }`):
 
+    
+    public boolean validateStackSequences(int[] pushed, int[] popped) {
+        Stack<Integer> stack = new Stack<>();
+        int j = 0;
+        
+        for (int x : pushed) {
+            stack.push(x);
+            while (!stack.isEmpty() && stack.peek() == popped[j]) {
+                stack.pop();
+                j++;
+            }
+        }
+        
+        return stack.isEmpty();
+    
+}
+
     }
 
     public static void main(String[] args) {
